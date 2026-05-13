@@ -56,7 +56,7 @@ const ALLOWED_ATTR = [
   'src', 'alt', 'title', 'width', 'height',
   // Tables
   'colspan', 'rowspan', 'scope',
-  // General
+  // Основные
   'class', 'id',
   // Accessibility
   'aria-label', 'aria-hidden', 'role',

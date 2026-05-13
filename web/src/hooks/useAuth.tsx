@@ -70,11 +70,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify({ password }),
       });
       // Don't refresh status here - let SetupScreen show the recovery key first
-      // The user will trigger a refresh when they click "Continue to App"
+      // The user will trigger a refresh when they click "Продолжить"
       return { success: true, recoveryKey: data.recoveryKey };
     } catch (err) {
       console.error('[Auth] Setup failed:', err);
-      return { success: false, error: err instanceof Error ? err.message : 'Setup failed' };
+      return { success: false, error: err instanceof Error ? err.message : 'Ошибка настройки' };
     }
   }, []);
 
@@ -119,7 +119,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { success: true, recoveryKey: data.recoveryKey };
       } catch (err) {
         console.error('[Auth] Recovery failed:', err);
-        return { success: false, error: err instanceof Error ? err.message : 'Recovery failed' };
+        return { success: false, error: err instanceof Error ? err.message : 'Восстановление не удалось' };
       }
     },
     [refreshStatus]

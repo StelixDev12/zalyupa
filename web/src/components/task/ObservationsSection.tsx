@@ -38,7 +38,7 @@ function formatRelativeTime(timestamp: string): string {
   const date = new Date(timestamp);
   const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
-  if (seconds < 60) return 'just now';
+  if (seconds < 60) return 'только что';
   if (seconds < 3600)
     return `${Math.floor(seconds / 60)} minute${Math.floor(seconds / 60) === 1 ? '' : 's'} ago`;
   if (seconds < 86400)
@@ -118,9 +118,9 @@ function ObservationItem({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Отмена</AlertDialogCancel>
             <AlertDialogAction onClick={handleDelete} className="bg-destructive">
-              Delete
+              Удалить
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -181,7 +181,7 @@ export function ObservationsSection({
         <div className="border rounded-lg p-4 bg-card space-y-3">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="obs-type">Type</Label>
+              <Label htmlFor="obs-type">Тип</Label>
               <Select value={newObsType} onValueChange={(v) => setNewObsType(v as ObservationType)}>
                 <SelectTrigger id="obs-type">
                   <SelectValue />
@@ -235,7 +235,7 @@ export function ObservationsSection({
               }}
               disabled={isSubmitting}
             >
-              Cancel
+              Отмена
             </Button>
             <Button size="sm" onClick={handleAdd} disabled={!newObsContent.trim() || isSubmitting}>
               {isSubmitting ? 'Adding...' : 'Add Observation'}

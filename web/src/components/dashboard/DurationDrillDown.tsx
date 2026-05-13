@@ -86,7 +86,7 @@ export function DurationDrillDown({ period, project, from, to }: DurationDrillDo
       <div>
         <h4 className="text-sm font-medium text-muted-foreground mb-3 flex items-center gap-2">
           <Bot className="h-4 w-4" />
-          Breakdown by Agent
+          Breakdown by Агент
         </h4>
 
         {metrics.byAgent.length === 0 ? (

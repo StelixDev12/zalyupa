@@ -53,7 +53,7 @@ export class FeatureErrorBoundary extends Component<
 
   render() {
     if (this.state.hasError) {
-      const title = this.props.fallbackTitle || 'Something went wrong';
+      const title = this.props.fallbackTitle || 'Произошла ошибка';
       
       return (
         <div className="flex items-center justify-center min-h-[200px] p-6">

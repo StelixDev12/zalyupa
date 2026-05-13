@@ -77,7 +77,7 @@ export function EnforcementTab() {
         <h3 className="text-sm font-medium text-foreground">Automation</h3>
         <div className="divide-y">
           <ToggleRow
-            label="Squad Chat"
+            label="Чат команды"
             description="Auto-post task lifecycle events to squad chat"
             checked={enforcement.squadChat ?? false}
             onCheckedChange={(v) => updateEnforcement('squadChat', v)}
@@ -137,7 +137,7 @@ export function EnforcementTab() {
             className={cn(!enforcement.orchestratorDelegation && 'opacity-50 pointer-events-none')}
           >
             <SettingRow
-              label="Orchestrator Agent"
+              label="Orchestrator Агент"
               description="The agent designated as the orchestrator / coordinator"
             >
               <div className="flex items-center gap-2">

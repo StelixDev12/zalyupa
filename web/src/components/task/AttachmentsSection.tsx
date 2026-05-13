@@ -147,7 +147,7 @@ function AttachmentItem({ taskId, attachment }: { taskId: string; attachment: At
       {/* Expanded text preview */}
       {expanded && isDocument && (
         <div className="mt-2 p-2 bg-muted/30 rounded text-xs font-mono whitespace-pre-wrap max-h-[300px] overflow-y-auto">
-          {loadingText ? 'Loading...' : extractedText}
+          {loadingText ? 'Загрузка...' : extractedText}
         </div>
       )}
     </div>

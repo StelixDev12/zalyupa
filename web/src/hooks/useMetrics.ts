@@ -375,7 +375,7 @@ export function useTaskCost(
   });
 }
 
-// ── Agent Utilization ───────────────────────────────────────────────
+// ── Agent Загрузка ───────────────────────────────────────────────
 
 export interface DailyUtilization {
   date: string;

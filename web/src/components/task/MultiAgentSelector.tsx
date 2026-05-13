@@ -1,7 +1,7 @@
 /**
  * MultiAgentSelector — Select multiple agents for a task
  *
- * Shows assigned agents as removable chips with an "Add Agent" dropdown.
+ * Shows assigned agents as removable chips with an "Add Агент" dropdown.
  * Supports both registry agents and custom agent names.
  */
 

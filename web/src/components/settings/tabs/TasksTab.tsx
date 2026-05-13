@@ -124,7 +124,7 @@ export function TasksTab() {
           onCheckedChange={(v) => update('enableComments', v)}
         />
         <ToggleRow
-          label="Require Deliverable for Done"
+          label="Require Deliverable for Готово"
           description="Prevent tasks from being marked done without at least one deliverable"
           checked={
             settings.tasks?.requireDeliverableForDone ??
@@ -144,7 +144,7 @@ export function TasksTab() {
           hideSpinners
           maxLength={4}
         />
-        <SettingRow label="Default Priority" description="Default priority for new tasks">
+        <SettingRow label="Default Приоритет" description="Default priority for new tasks">
           <Select
             value={
               settings.tasks?.defaultPriority ?? DEFAULT_FEATURE_SETTINGS.tasks.defaultPriority

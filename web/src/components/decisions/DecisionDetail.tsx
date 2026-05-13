@@ -68,7 +68,7 @@ export function DecisionDetail({ decisionId, onBack }: DecisionDetailProps) {
       <div className="flex items-center justify-between">
         <Button variant="ghost" size="sm" onClick={onBack}>
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Decisions
+          Back to Решения
         </Button>
         <div className="flex items-center gap-2">
           <Badge variant="secondary">{data.decision.agentId}</Badge>

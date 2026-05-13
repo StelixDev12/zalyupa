@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/select';
 import { Download, Loader2 } from 'lucide-react';
 
-export type ExportScope = 'full' | 'project' | 'task';
+export type ExportScope = 'full' | 'project' | 'задача';
 export type ExportFormat = 'csv' | 'json';
 
 interface ProjectOption {
@@ -48,7 +48,7 @@ export function ExportDialog({
 }: ExportDialogProps) {
   const [format, setFormat] = useState<ExportFormat>('csv');
   const [scope, setScope] = useState<ExportScope>(
-    initialTaskId ? 'task' : initialProject ? 'project' : 'full'
+    initialTaskId ? 'задача' : initialProject ? 'project' : 'full'
   );
   const [taskId, setTaskId] = useState(initialTaskId || '');
   const [project, setProject] = useState(initialProject || '');
@@ -64,7 +64,7 @@ export function ExportDialog({
       const params = new URLSearchParams();
       params.set('format', format);
       
-      if (scope === 'task' && taskId) {
+      if (scope === 'задача' && taskId) {
         params.set('taskId', taskId);
       } else if (scope === 'project' && project) {
         params.set('project', project);
@@ -121,7 +121,7 @@ export function ExportDialog({
   const handleOpenChange = (open: boolean) => {
     if (open) {
       setFormat('csv');
-      setScope(initialTaskId ? 'task' : initialProject ? 'project' : 'full');
+      setScope(initialTaskId ? 'задача' : initialProject ? 'project' : 'full');
       setTaskId(initialTaskId || '');
       setProject(initialProject || '');
       setFromDate('');
@@ -171,8 +171,8 @@ export function ExportDialog({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="full">All Data</SelectItem>
-                <SelectItem value="project">By Project</SelectItem>
-                <SelectItem value="task">By Task</SelectItem>
+                <SelectItem value="project">By Проект</SelectItem>
+                <SelectItem value="задача">By Task</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -181,7 +181,7 @@ export function ExportDialog({
           {scope === 'project' && (
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="project" className="text-right">
-                Project
+                Проект
               </Label>
               {projects.length > 0 ? (
                 <Select value={project} onValueChange={setProject}>
@@ -207,7 +207,7 @@ export function ExportDialog({
           )}
 
           {/* Task ID (conditional) */}
-          {scope === 'task' && (
+          {scope === 'задача' && (
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="taskId" className="text-right">
                 Task ID
@@ -252,11 +252,11 @@ export function ExportDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Отмена
           </Button>
           <Button 
             onClick={handleExport} 
-            disabled={isExporting || (scope === 'task' && !taskId) || (scope === 'project' && !project)}
+            disabled={isExporting || (scope === 'задача' && !taskId) || (scope === 'project' && !project)}
           >
             {isExporting ? (
               <>

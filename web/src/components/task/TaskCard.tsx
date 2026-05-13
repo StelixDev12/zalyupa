@@ -286,18 +286,15 @@ export const TaskCard = memo(function TaskCard({
             onKeyDown={handleKeyDown}
             role="article"
             tabIndex={0}
-            aria-label={`Task: ${task.title}, Priority: ${task.priority}${isBlocked ? ', Blocked' : ''}${isAgentRunning ? ', Agent running' : ''}`}
+            aria-label={`Task: ${task.title}, Priority: ${task.priority}${isBlocked ? ', Заблокировано' : ''}${isAgentRunning ? ', Agent running' : ''}`}
             className={cn(
-              'group bg-card border border-border rounded-md cursor-grab active:cursor-grabbing',
-              isCompact ? 'p-2' : 'p-3',
-              'hover:border-muted-foreground/50 hover:bg-card/80 transition-all',
-              'border-l-2',
-              typeColor,
-              isDragging && 'opacity-50 shadow-lg rotate-2 scale-105',
+              'group bg-white border border-[#EBEBEB] rounded-2xl cursor-grab active:cursor-grabbing shadow-sm',
+              'p-4',
+              'hover:shadow-md transition-all',
+              isDragging && 'opacity-50 shadow-lg rotate-1 scale-105',
               isCurrentlyDragging && 'opacity-50',
-              isSelected && 'ring-2 ring-primary border-primary',
-              isAgentRunning &&
-                'ring-2 ring-blue-500/50 border-blue-500/50 shadow-[0_0_15px_rgba(59,130,246,0.3)]'
+              isSelected && 'ring-2 ring-[#E8333A]',
+              isAgentRunning && 'ring-2 ring-[#7B5EA7]/40'
             )}
           >
             <span className="sr-only">Status: {task.status}</span>
@@ -320,10 +317,10 @@ export const TaskCard = memo(function TaskCard({
                 {TypeIconComponent && <TypeIconComponent className="h-3.5 w-3.5" />}
               </span>
               <div className="flex-1 min-w-0">
-                <h3 className="text-sm font-medium leading-tight truncate">{task.title}</h3>
+                <h3 className="text-sm font-semibold leading-snug text-[#1A1A1A] mb-1">{task.title}</h3>
                 {!isCompact && task.description && (
                   <div className="mt-1">
-                    <p className="text-xs text-muted-foreground line-clamp-2">
+                    <p className="text-xs text-[#9CA3AF] line-clamp-2 leading-relaxed">
                       {plainDescriptionPreview}
                     </p>
                   </div>
@@ -342,7 +339,7 @@ export const TaskCard = memo(function TaskCard({
                         actively running on this task
                       </span>
                       <Loader2 className="h-3 w-3 animate-spin" />
-                      {agentNames[task.attempt?.agent || ''] || 'Agent'} running
+                      {agentNames[task.attempt?.agent || ''] || 'Агент'} running
                     </span>
                   </TooltipTrigger>
                   <TooltipContent>
@@ -359,7 +356,7 @@ export const TaskCard = memo(function TaskCard({
                   <TooltipTrigger asChild>
                     <span className="text-xs px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 flex items-center gap-1">
                       <Ban className="h-3 w-3" />
-                      Blocked
+                      Заблокировано
                     </span>
                   </TooltipTrigger>
                   <TooltipContent>

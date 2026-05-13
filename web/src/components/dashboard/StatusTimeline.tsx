@@ -112,7 +112,7 @@ export function StatusTimeline({ date }: StatusTimelineProps) {
             <div className="text-lg font-bold text-muted-foreground">
               {formatDurationMs(summary.idleMs)}
             </div>
-            <div className="text-xs text-muted-foreground">Idle</div>
+            <div className="text-xs text-muted-foreground">Ожидание</div>
           </div>
 
           <div className="rounded-lg border bg-card p-3 text-center">
@@ -135,11 +135,11 @@ export function StatusTimeline({ date }: StatusTimelineProps) {
         </div>
         <div className="flex items-center gap-1">
           <div className="w-3 h-3 rounded bg-gray-400" />
-          <span>Idle</span>
+          <span>Ожидание</span>
         </div>
         <div className="flex items-center gap-1">
           <div className="w-3 h-3 rounded bg-red-500" />
-          <span>Error</span>
+          <span>Ошибка</span>
         </div>
       </div>
     </div>

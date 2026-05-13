@@ -152,7 +152,7 @@ export function ReviewPanel({ task, onReview, onMergeComplete }: ReviewPanelProp
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>Отмена</AlertDialogCancel>
               <AlertDialogAction
                 onClick={() => {
                   mergeWorktree.mutate(task.id, {
@@ -163,7 +163,7 @@ export function ReviewPanel({ task, onReview, onMergeComplete }: ReviewPanelProp
                 }}
                 className="bg-green-600 hover:bg-green-700"
               >
-                Merge & Close
+                Merge & Закрыть
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -206,7 +206,7 @@ export function ReviewPanel({ task, onReview, onMergeComplete }: ReviewPanelProp
                 setPendingDecision(null);
               }}
             >
-              Cancel
+              Отмена
             </Button>
           </div>
         </div>

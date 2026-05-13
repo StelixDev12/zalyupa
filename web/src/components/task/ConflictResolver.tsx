@@ -237,7 +237,7 @@ export function ConflictResolver({ task, open, onOpenChange }: ConflictResolverP
                   <Tabs defaultValue="sidebyside" className="flex-1 flex flex-col overflow-hidden">
                     <TabsList className="mx-4 mt-2 w-fit">
                       <TabsTrigger value="sidebyside">Side by Side</TabsTrigger>
-                      <TabsTrigger value="manual">Manual Edit</TabsTrigger>
+                      <TabsTrigger value="manual">Manual Редактировать</TabsTrigger>
                     </TabsList>
 
                     {/* Side by side view */}
@@ -363,7 +363,7 @@ export function ConflictResolver({ task, open, onOpenChange }: ConflictResolverP
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Отмена</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleAbort}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"

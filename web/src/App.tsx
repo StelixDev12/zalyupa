@@ -224,11 +224,11 @@ function AppContent() {
           <BulkActionsProvider>
             <TaskConfigProvider>
               <ViewProvider>
-                <div className="min-h-screen bg-background">
+                <div className="min-h-screen bg-[#F4F4F6] flex">
                   <SkipToContent />
                   <Header />
                   <SystemHealthBar />
-                  <main id="main-content" className="mx-auto px-14 py-6" tabIndex={-1}>
+                  <main id="main-content" className="flex-1 overflow-auto px-6 py-6" tabIndex={-1}>
                     <ErrorBoundary level="section">
                       <MainContent />
                     </ErrorBoundary>

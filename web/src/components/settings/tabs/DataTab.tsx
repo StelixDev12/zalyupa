@@ -143,11 +143,11 @@ export function DataTab() {
       {/* Archive */}
       <div className="space-y-3">
         <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-          Archive
+          Архив
         </h4>
         <div className="divide-y">
           <ToggleRow
-            label="Auto-Archive"
+            label="Auto-Архив"
             description="Automatically archive completed sprints"
             checked={
               settings.archive?.autoArchiveEnabled ??

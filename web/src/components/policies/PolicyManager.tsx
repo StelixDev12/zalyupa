@@ -402,7 +402,7 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
     },
     {
       key: 'type',
-      header: 'Type',
+      header: 'Тип',
       cell: (policy) => <Badge variant="secondary">{policyTypeLabel(policy.type)}</Badge>,
     },
     {
@@ -440,7 +440,7 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={() => openEditDialog(policy)}>
             <Edit className="mr-1 h-3.5 w-3.5" />
-            Edit
+            Редактировать
           </Button>
           <Button variant="outline" size="sm" onClick={() => openPreview(policy)}>
             <FlaskConical className="mr-1 h-3.5 w-3.5" />
@@ -465,7 +465,7 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
             <div>
               <h1 className="flex items-center gap-2 text-2xl font-bold">
                 <ShieldAlert className="h-6 w-6" />
-                Agent Policies
+                Agent Политики
               </h1>
               <p className="text-sm text-muted-foreground">
                 Guard agent behavior with scoped policies, approval gates, rate limits, and webhook
@@ -556,7 +556,7 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
               />
             </div>
             <div className="space-y-2">
-              <Label>Type</Label>
+              <Label>Тип</Label>
               <Select
                 value={form.type}
                 onValueChange={(value: PolicyType) =>
@@ -595,7 +595,7 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
               </Select>
             </div>
             <div className="space-y-2 md:col-span-2">
-              <Label htmlFor="policy-description">Description</Label>
+              <Label htmlFor="policy-description">Описание</Label>
               <Textarea
                 id="policy-description"
                 value={form.description}
@@ -752,8 +752,8 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="agent">Agent</SelectItem>
-                    <SelectItem value="project">Project</SelectItem>
+                    <SelectItem value="agent">Агент</SelectItem>
+                    <SelectItem value="project">Проект</SelectItem>
                     <SelectItem value="action-type">Action Type</SelectItem>
                     <SelectItem value="global">Global</SelectItem>
                   </SelectContent>
@@ -820,7 +820,7 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="webhook-status">Expected Status</Label>
+                <Label htmlFor="webhook-status">Expected Статус</Label>
                 <Input
                   id="webhook-status"
                   type="number"
@@ -880,7 +880,7 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setDialogOpen(false)}>
-              Cancel
+              Отмена
             </Button>
             <Button
               onClick={() => void handleSave()}
@@ -903,7 +903,7 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
 
           <div className="grid gap-4 py-2 md:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="preview-agent">Agent</Label>
+              <Label htmlFor="preview-agent">Агент</Label>
               <Input
                 id="preview-agent"
                 value={previewInput.agent || ''}
@@ -913,7 +913,7 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="preview-project">Project</Label>
+              <Label htmlFor="preview-project">Проект</Label>
               <Input
                 id="preview-project"
                 value={previewInput.project || ''}
@@ -985,7 +985,7 @@ export function PolicyManager({ onBack }: PolicyManagerProps) {
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setPreviewOpen(false)}>
-              Close
+              Закрыть
             </Button>
             <Button
               onClick={() => void evaluatePolicies.mutateAsync({ ...previewInput, preview: true })}

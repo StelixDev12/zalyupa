@@ -35,7 +35,7 @@ export function CommentInput({ onSubmit, onCancel }: CommentInputProps) {
           Add Comment
         </Button>
         <Button size="sm" variant="ghost" onClick={onCancel}>
-          Cancel
+          Отмена
         </Button>
       </div>
     </div>

@@ -84,7 +84,7 @@ const RecentRunCard = memo(function RecentRunCard({ run, onClick }: RecentRunCar
     blocked: {
       icon: AlertCircle,
       color: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-      label: 'Blocked',
+      label: 'Заблокировано',
     },
   };
 

@@ -22,11 +22,11 @@ interface TaskMetadataSectionProps {
 }
 
 const statusLabels: Record<TaskStatus, string> = {
-  todo: 'To Do',
-  'in-progress': 'In Progress',
-  blocked: 'Blocked',
-  done: 'Done',
-  cancelled: 'Cancelled',
+  todo: 'К выполнению',
+  'in-progress': 'В работе',
+  blocked: 'Заблокировано',
+  done: 'Готово',
+  cancelled: 'Отменено',
 };
 
 const priorityLabels: Record<TaskPriority, string> = {
@@ -58,7 +58,7 @@ export function TaskMetadataSection({
       {/* Status, Type, Priority */}
       <div className="grid grid-cols-3 gap-4">
         <div className="space-y-2">
-          <Label className="text-muted-foreground">Status</Label>
+          <Label className="text-muted-foreground">Статус</Label>
           {readOnly ? (
             <div className="text-sm font-medium px-3 py-2 bg-muted/30 rounded-md">
               {statusLabels[task.status]}
@@ -80,7 +80,7 @@ export function TaskMetadataSection({
         </div>
 
         <div className="space-y-2">
-          <Label className="text-muted-foreground">Type</Label>
+          <Label className="text-muted-foreground">Тип</Label>
           {readOnly ? (
             <div className="text-sm font-medium px-3 py-2 bg-muted/30 rounded-md">{typeLabel}</div>
           ) : (
@@ -106,7 +106,7 @@ export function TaskMetadataSection({
         </div>
 
         <div className="space-y-2">
-          <Label className="text-muted-foreground">Priority</Label>
+          <Label className="text-muted-foreground">Приоритет</Label>
           {readOnly ? (
             <div className="text-sm font-medium px-3 py-2 bg-muted/30 rounded-md capitalize">
               {task.priority}
@@ -133,10 +133,10 @@ export function TaskMetadataSection({
 
       {/* Project */}
       <div className="space-y-2">
-        <Label className="text-muted-foreground">Project</Label>
+        <Label className="text-muted-foreground">Проект</Label>
         {readOnly ? (
           <div className="text-sm font-medium px-3 py-2 bg-muted/30 rounded-md">
-            {projects.find((p) => p.id === task.project)?.label || task.project || 'No project'}
+            {projects.find((p) => p.id === task.project)?.label || task.project || 'Без проекта'}
           </div>
         ) : !showNewProject ? (
           <Select
@@ -156,14 +156,14 @@ export function TaskMetadataSection({
               <SelectValue placeholder="Select project..." />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="__none__">No project</SelectItem>
+              <SelectItem value="__none__">Без проекта</SelectItem>
               {projects.map((proj) => (
                 <SelectItem key={proj.id} value={proj.id}>
                   {proj.label}
                 </SelectItem>
               ))}
               <SelectItem value="__new__" className="text-primary">
-                + New Project
+                + New Проект
               </SelectItem>
             </SelectContent>
           </Select>
@@ -207,7 +207,7 @@ export function TaskMetadataSection({
                 setNewProjectName('');
               }}
             >
-              Cancel
+              Отмена
             </Button>
           </div>
         )}
@@ -216,7 +216,7 @@ export function TaskMetadataSection({
       {/* Sprint & Agent */}
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label className="text-muted-foreground">Sprint</Label>
+          <Label className="text-muted-foreground">Спринт</Label>
           {readOnly ? (
             <div className="text-sm font-medium px-3 py-2 bg-muted/30 rounded-md">
               {sprints.find((s) => s.id === task.sprint)?.label || task.sprint || 'No sprint'}
@@ -232,7 +232,7 @@ export function TaskMetadataSection({
                 <SelectValue placeholder="No sprint" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="__none__">No Sprint</SelectItem>
+                <SelectItem value="__none__">Без спринта</SelectItem>
                 {sprints.map((s) => (
                   <SelectItem key={s.id} value={s.id}>
                     {s.label}
@@ -244,11 +244,11 @@ export function TaskMetadataSection({
         </div>
 
         <div className="space-y-2">
-          <Label className="text-muted-foreground">Agent</Label>
+          <Label className="text-muted-foreground">Агент</Label>
           {readOnly ? (
             <div className="text-sm font-medium px-3 py-2 bg-muted/30 rounded-md">
               {task.agent === 'auto' || !task.agent
-                ? 'Auto (routing)'
+                ? 'Авто (маршрутизация)'
                 : enabledAgents.find((a) => a.type === task.agent)?.name || task.agent}
             </div>
           ) : (
@@ -262,7 +262,7 @@ export function TaskMetadataSection({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="auto">Auto (routing)</SelectItem>
+                <SelectItem value="auto">Авто (маршрутизация)</SelectItem>
                 {enabledAgents.map((a) => (
                   <SelectItem key={a.type} value={a.type}>
                     {a.name}

@@ -24,27 +24,27 @@ const statusConfig: Record<
   todo: {
     icon: <ListTodo className="h-4 w-4" />,
     color: 'text-muted-foreground',
-    label: 'To Do',
+    label: 'К выполнению',
   },
   'in-progress': {
     icon: <Play className="h-4 w-4" />,
     color: 'text-blue-500',
-    label: 'In Progress',
+    label: 'В работе',
   },
   blocked: {
     icon: <Ban className="h-4 w-4" />,
     color: 'text-red-500',
-    label: 'Blocked',
+    label: 'Заблокировано',
   },
   done: {
     icon: <CheckCircle className="h-4 w-4" />,
     color: 'text-green-500',
-    label: 'Done',
+    label: 'Готово',
   },
   cancelled: {
     icon: <Ban className="h-4 w-4" />,
     color: 'text-gray-400',
-    label: 'Cancelled',
+    label: 'Отменено',
   },
 };
 
@@ -122,7 +122,7 @@ export function TasksDrillDown({
       {/* Task List */}
       <div className="space-y-2">
         {filteredTasks.length === 0 ? (
-          <div className="text-center text-muted-foreground py-8">No tasks found</div>
+          <div className="text-center text-muted-foreground py-8">Нет задач found</div>
         ) : (
           filteredTasks.map((task) => (
             <TaskRow

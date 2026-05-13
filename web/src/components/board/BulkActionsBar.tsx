@@ -28,19 +28,19 @@ const STATUS_BUTTONS: { id: TaskStatus; label: string; color: string; activeColo
   },
   {
     id: 'in-progress',
-    label: 'In Progress',
+    label: 'В работе',
     color: 'border-blue-400 text-blue-600',
     activeColor: 'bg-blue-500 text-white border-blue-500',
   },
   {
     id: 'blocked',
-    label: 'Blocked',
+    label: 'Заблокировано',
     color: 'border-red-400 text-red-600',
     activeColor: 'bg-red-500 text-white border-red-500',
   },
   {
     id: 'done',
-    label: 'Done',
+    label: 'Готово',
     color: 'border-green-400 text-green-600',
     activeColor: 'bg-green-500 text-white border-green-500',
   },
@@ -159,7 +159,7 @@ export function BulkActionsBar({ tasks }: BulkActionsBarProps) {
       if (result.failed.length > 0 && result.archived.length > 0) {
         toast({
           variant: 'default',
-          title: 'Partial Archive',
+          title: 'Partial Архив',
           description: `Archived ${result.archived.length} of ${taskIds.length} tasks. ${result.failed.length} failed.`,
         });
       } else if (result.failed.length > 0) {
@@ -311,10 +311,10 @@ export function BulkActionsBar({ tasks }: BulkActionsBarProps) {
                 </div>
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="todo">To Do</SelectItem>
-                <SelectItem value="in-progress">In Progress</SelectItem>
-                <SelectItem value="blocked">Blocked</SelectItem>
-                <SelectItem value="done">Done</SelectItem>
+                <SelectItem value="todo">К выполнению</SelectItem>
+                <SelectItem value="in-progress">В работе</SelectItem>
+                <SelectItem value="blocked">Заблокировано</SelectItem>
+                <SelectItem value="done">Готово</SelectItem>
               </SelectContent>
             </Select>
 
@@ -338,7 +338,7 @@ export function BulkActionsBar({ tasks }: BulkActionsBarProps) {
               disabled={isProcessing}
             >
               <Inbox className="h-4 w-4 mr-1" />
-              To Backlog
+              To Бэклог
             </Button>
 
             {/* Archive */}
@@ -349,7 +349,7 @@ export function BulkActionsBar({ tasks }: BulkActionsBarProps) {
               disabled={isProcessing}
             >
               <Archive className="h-4 w-4 mr-1" />
-              Archive
+              Архив
             </Button>
 
             {/* Delete */}
@@ -361,7 +361,7 @@ export function BulkActionsBar({ tasks }: BulkActionsBarProps) {
               className="text-destructive hover:text-destructive"
             >
               <Trash2 className="h-4 w-4 mr-1" />
-              Delete
+              Удалить
             </Button>
           </div>
         )}
@@ -378,13 +378,13 @@ export function BulkActionsBar({ tasks }: BulkActionsBarProps) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isProcessing}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={isProcessing}>Отмена</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteSelected}
               disabled={isProcessing}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {isProcessing ? 'Deleting...' : 'Delete'}
+              {isProcessing ? 'Deleting...' : 'Удалить'}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

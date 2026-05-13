@@ -117,7 +117,7 @@ export function WorkflowsPage({ onBack }: WorkflowsPageProps) {
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Board
           </Button>
-          <h1 className="text-2xl font-bold">Workflows</h1>
+          <h1 className="text-2xl font-bold">Процессы</h1>
           <Badge variant="secondary">{filteredWorkflows.length} workflows</Badge>
         </div>
 

@@ -34,7 +34,7 @@ interface TaskMetricsPanelProps {
 // --- Helper functions for task-level metrics ---
 
 function formatRelativeTime(ms: number): string {
-  if (ms < 0) return 'just now';
+  if (ms < 0) return 'только что';
   const seconds = Math.floor(ms / 1000);
   const minutes = Math.floor(seconds / 60);
   const hours = Math.floor(minutes / 60);
@@ -54,7 +54,7 @@ function formatRelativeTime(ms: number): string {
     return remainingMinutes > 0 ? `${hours}h ${remainingMinutes}m` : `${hours}h`;
   }
   if (minutes > 0) return `${minutes}m`;
-  return 'just now';
+  return 'только что';
 }
 
 function formatAge(dateString: string): string {
@@ -295,7 +295,7 @@ export function TaskMetricsPanel({ task }: TaskMetricsPanelProps) {
           {task.status === 'done' ? (
             <MetricCard
               icon={CheckCircle}
-              label="Time to Close"
+              label="Time to Закрыть"
               value={formatTimeBetween(task.created, task.updated)}
               variant="success"
               subValue={`Closed ${new Date(task.updated).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`}
@@ -303,7 +303,7 @@ export function TaskMetricsPanel({ task }: TaskMetricsPanelProps) {
           ) : (
             <MetricCard
               icon={Timer}
-              label="In Current Status"
+              label="In Current Статус"
               value={formatAge(task.updated)}
               subValue={`Since ${new Date(task.updated).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`}
             />

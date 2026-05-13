@@ -119,19 +119,13 @@ interface TabDef {
 }
 
 const TABS: TabDef[] = [
-  { id: 'general', label: 'General', icon: Settings2 },
-  { id: 'board', label: 'Board', icon: Layout },
-  { id: 'tasks', label: 'Tasks', icon: ListTodo },
-  { id: 'agents', label: 'Agents', icon: Cpu },
-  { id: 'data', label: 'Data', icon: Database },
-  { id: 'notifications', label: 'Notifications', icon: Bell },
-  { id: 'security', label: 'Security', icon: Shield },
-  { id: 'delegation', label: 'Delegation', icon: Plane },
-  { id: 'tool-policies', label: 'Tool Policies', icon: Lock },
-  { id: 'enforcement', label: 'Enforcement', icon: CheckCircle2 },
-  { id: 'shared-resources', label: 'Shared Resources', icon: Boxes },
-  { id: 'doc-freshness', label: 'Doc Freshness', icon: BookOpen },
-  { id: 'manage', label: 'Manage', icon: Archive },
+  { id: 'general', label: 'Основные', icon: Settings2 },
+  { id: 'tasks', label: 'Задачи', icon: ListTodo },
+  { id: 'data', label: 'Данные', icon: Database },
+  { id: 'notifications', label: 'Уведомления', icon: Bell },
+  { id: 'security', label: 'Безопасность', icon: Shield },
+  { id: 'shared-resources', label: 'Общие ресурсы', icon: Boxes },
+  { id: 'doc-freshness', label: 'Актуальность документов', icon: BookOpen },
 ];
 
 // ============ Settings Dialog Props ============
@@ -286,67 +280,67 @@ export function SettingsDialog({ open, onOpenChange, defaultTab }: SettingsDialo
     return (
       <Suspense fallback={<TabSkeleton />}>
         {activeTab === 'general' && (
-          <SettingsErrorBoundary tabName="General">
+          <SettingsErrorBoundary tabName="Основные">
             <LazyGeneralTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'board' && (
-          <SettingsErrorBoundary tabName="Board">
+          <SettingsErrorBoundary tabName="Доска">
             <LazyBoardTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'tasks' && (
-          <SettingsErrorBoundary tabName="Tasks">
+          <SettingsErrorBoundary tabName="Задачи">
             <LazyTasksTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'agents' && (
-          <SettingsErrorBoundary tabName="Agents">
+          <SettingsErrorBoundary tabName="Агенты">
             <LazyAgentsTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'data' && (
-          <SettingsErrorBoundary tabName="Data">
+          <SettingsErrorBoundary tabName="Данные">
             <LazyDataTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'notifications' && (
-          <SettingsErrorBoundary tabName="Notifications">
+          <SettingsErrorBoundary tabName="Уведомления">
             <LazyNotificationsTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'security' && (
-          <SettingsErrorBoundary tabName="Security">
+          <SettingsErrorBoundary tabName="Безопасность">
             <LazySecurityTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'delegation' && (
-          <SettingsErrorBoundary tabName="Delegation">
+          <SettingsErrorBoundary tabName="Делегирование">
             <LazyDelegationTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'tool-policies' && (
-          <SettingsErrorBoundary tabName="Tool Policies">
+          <SettingsErrorBoundary tabName="Политики инструментов">
             <LazyToolPoliciesTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'enforcement' && (
-          <SettingsErrorBoundary tabName="Enforcement">
+          <SettingsErrorBoundary tabName="Принуждение">
             <LazyEnforcementTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'shared-resources' && (
-          <SettingsErrorBoundary tabName="Shared Resources">
+          <SettingsErrorBoundary tabName="Общие ресурсы">
             <LazySharedResourcesTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'doc-freshness' && (
-          <SettingsErrorBoundary tabName="Doc Freshness">
+          <SettingsErrorBoundary tabName="Актуальность документов">
             <LazyDocFreshnessTab />
           </SettingsErrorBoundary>
         )}
         {activeTab === 'manage' && (
-          <SettingsErrorBoundary tabName="Manage">
+          <SettingsErrorBoundary tabName="Управление">
             <LazyManageTab />
           </SettingsErrorBoundary>
         )}
@@ -362,7 +356,7 @@ export function SettingsDialog({ open, onOpenChange, defaultTab }: SettingsDialo
             {/* Sidebar Tabs — hidden on narrow screens, shown as dropdown instead */}
             <div className="hidden sm:flex flex-col w-48 border-r bg-muted/30 py-4">
               <div className="px-4 pb-3">
-                <h2 className="text-sm font-semibold">Settings</h2>
+                <h2 className="text-sm font-semibold">Настройки</h2>
               </div>
               <nav
                 className="flex-1 space-y-0.5 px-2"
@@ -412,7 +406,7 @@ export function SettingsDialog({ open, onOpenChange, defaultTab }: SettingsDialo
                   className="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-xs text-muted-foreground hover:bg-background/50 hover:text-foreground transition-colors text-left"
                 >
                   <Download className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
-                  Export Settings
+                  Export Настройки
                 </button>
                 <button
                   onClick={() => settingsFileInputRef.current?.click()}
@@ -420,7 +414,7 @@ export function SettingsDialog({ open, onOpenChange, defaultTab }: SettingsDialo
                   className="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-md text-xs text-muted-foreground hover:bg-background/50 hover:text-foreground transition-colors text-left"
                 >
                   <Upload className="h-3.5 w-3.5 flex-shrink-0" aria-hidden="true" />
-                  Import Settings
+                  Import Настройки
                 </button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
@@ -438,7 +432,7 @@ export function SettingsDialog({ open, onOpenChange, defaultTab }: SettingsDialo
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogCancel>Отмена</AlertDialogCancel>
                       <AlertDialogAction
                         onClick={handleResetAll}
                         className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
@@ -470,7 +464,7 @@ export function SettingsDialog({ open, onOpenChange, defaultTab }: SettingsDialo
             {/* Content */}
             <div className="flex-1 flex flex-col min-w-0 min-h-0">
               <DialogHeader className="px-6 py-4 border-b sm:hidden">
-                <DialogTitle>Settings</DialogTitle>
+                <DialogTitle>Настройки</DialogTitle>
               </DialogHeader>
               <ScrollArea className="flex-1 min-h-0">
                 <div

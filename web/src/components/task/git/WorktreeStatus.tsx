@@ -255,7 +255,7 @@ export function WorktreeStatus({ task }: WorktreeStatusProps) {
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>Отмена</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={() => mergeWorktree.mutate(task.id)}
                   disabled={mergeWorktree.isPending}
@@ -284,7 +284,7 @@ export function WorktreeStatus({ task }: WorktreeStatusProps) {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>Отмена</AlertDialogCancel>
               <AlertDialogAction
                 onClick={() =>
                   deleteWorktree.mutate({
@@ -294,7 +294,7 @@ export function WorktreeStatus({ task }: WorktreeStatusProps) {
                 }
                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               >
-                Delete
+                Удалить
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

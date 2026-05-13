@@ -110,7 +110,7 @@ function DeliverableItem({ deliverable, taskId }: { deliverable: Deliverable; ta
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <Label className="text-xs">Type</Label>
+                  <Label className="text-xs">Тип</Label>
                   <Select value={editType} onValueChange={(v) => setEditType(v as DeliverableType)}>
                     <SelectTrigger className="text-sm h-8">
                       <SelectValue />
@@ -125,7 +125,7 @@ function DeliverableItem({ deliverable, taskId }: { deliverable: Deliverable; ta
                   </Select>
                 </div>
                 <div>
-                  <Label className="text-xs">Status</Label>
+                  <Label className="text-xs">Статус</Label>
                   <Select
                     value={editStatus}
                     onValueChange={(v) => setEditStatus(v as DeliverableStatus)}
@@ -168,11 +168,11 @@ function DeliverableItem({ deliverable, taskId }: { deliverable: Deliverable; ta
                   disabled={!editTitle.trim() || updateDeliverable.isPending}
                 >
                   <Check className="h-3 w-3 mr-1" />
-                  Save
+                  Сохранить
                 </Button>
                 <Button variant="ghost" size="sm" className="h-7" onClick={handleCancelEdit}>
                   <X className="h-3 w-3 mr-1" />
-                  Cancel
+                  Отмена
                 </Button>
               </div>
             </div>
@@ -253,12 +253,12 @@ function DeliverableItem({ deliverable, taskId }: { deliverable: Deliverable; ta
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Отмена</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-destructive hover:bg-destructive/90"
             >
-              Delete
+              Удалить
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -384,7 +384,7 @@ export function DeliverablesSection({ task }: DeliverablesSectionProps) {
             </Button>
             <Button variant="ghost" size="sm" onClick={handleCancel}>
               <X className="h-3 w-3 mr-1" />
-              Cancel
+              Отмена
             </Button>
           </div>
         </div>

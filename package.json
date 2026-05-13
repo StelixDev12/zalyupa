@@ -74,5 +74,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/BradGroux/veritas-kanban.git"
+  },
+  "dependencies": {
+    "pnpm": "^11.0.9"
   }
 }

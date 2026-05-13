@@ -2,7 +2,7 @@
  * MultiAgentPanel — Shows all registered agents with real-time status
  *
  * Combines data from:
- * - Agent Registry (all registered agents, capabilities, models)
+ * - Реестр агентов (all registered agents, capabilities, models)
  * - Real-time Agent Status (currently active agents, live tasks)
  *
  * Design: Compact cards with status indicators, current task, model info.
@@ -23,7 +23,7 @@ function formatTimeAgo(timestamp: string): string {
   const date = new Date(timestamp);
   const now = new Date();
   const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);
-  if (seconds < 60) return 'just now';
+  if (seconds < 60) return 'только что';
   if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
   if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
   return `${Math.floor(seconds / 86400)}d ago`;
@@ -32,9 +32,9 @@ function formatTimeAgo(timestamp: string): string {
 const STATUS_STYLES = {
   online: { color: '#22c55e', bg: 'rgba(34, 197, 94, 0.12)', label: 'Online' },
   busy: { color: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.12)', label: 'Busy' },
-  idle: { color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.08)', label: 'Idle' },
+  idle: { color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.08)', label: 'Ожидание' },
   offline: { color: '#6b7280', bg: 'rgba(107, 114, 128, 0.08)', label: 'Offline' },
-  error: { color: '#ef4444', bg: 'rgba(239, 68, 68, 0.12)', label: 'Error' },
+  error: { color: '#ef4444', bg: 'rgba(239, 68, 68, 0.12)', label: 'Ошибка' },
 } as const;
 
 // ─── Agent Card ──────────────────────────────────────────────────

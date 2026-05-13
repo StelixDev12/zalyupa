@@ -259,7 +259,7 @@ function BrowseTab() {
       {/* Filters */}
       <div className="flex flex-wrap gap-3">
         <Input
-          placeholder="Filter by agent"
+          placeholder="Фильтр по агенту"
           className="w-40"
           value={filters.agent ?? ''}
           onChange={(e) =>
@@ -318,7 +318,7 @@ function BrowseTab() {
           }
         >
           <SelectTrigger className="w-36">
-            <SelectValue placeholder="Status" />
+            <SelectValue placeholder="Статус" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All statuses</SelectItem>
@@ -411,7 +411,7 @@ function FeedbackCard({
             variant="ghost"
             size="icon"
             className="h-7 w-7 text-destructive hover:text-destructive"
-            title="Delete"
+            title="Удалить"
             onClick={() => onDelete(item.id)}
           >
             <Trash2 className="h-4 w-4" />

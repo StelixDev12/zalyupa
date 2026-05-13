@@ -247,7 +247,7 @@ export function TimeTrackingSection({ task }: TimeTrackingSectionProps) {
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setAddDialogOpen(false)}>
-                  Cancel
+                  Отмена
                 </Button>
                 <Button onClick={handleAddEntry} disabled={!parseDuration(durationInput) || busy}>
                   {busy ? (

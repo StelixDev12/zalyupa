@@ -319,7 +319,7 @@ export function Dashboard() {
         </div>
       )}
 
-      {/* Cost per Task + Agent Utilization */}
+      {/* Cost per Task + Agent Загрузка */}
       {(widgets.showCostPerTask || widgets.showAgentUtilization) && (
         <div className="grid grid-cols-2 gap-4">
           {/* Cost per Task */}
@@ -368,10 +368,10 @@ export function Dashboard() {
             </div>
           )}
 
-          {/* Agent Utilization */}
+          {/* Agent Загрузка */}
           {widgets.showAgentUtilization && (
             <div className="rounded-lg border bg-card p-4">
-              <h3 className="text-sm font-medium text-muted-foreground mb-3">Agent Utilization</h3>
+              <h3 className="text-sm font-medium text-muted-foreground mb-3">Agent Загрузка</h3>
               {utilization ? (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -390,7 +390,7 @@ export function Dashboard() {
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">Active Time</span>
+                    <span className="text-muted-foreground">Активное время</span>
                     <span className="font-semibold">
                       {formatDuration(utilization.totalActiveMs)}
                     </span>

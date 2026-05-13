@@ -72,7 +72,7 @@ export function WallTimeToggle({ period }: WallTimeToggleProps) {
                   <br /><br />
                   <strong>Avg Run Duration:</strong> Average time per agent run.
                   <br /><br />
-                  <strong>Utilization:</strong> Percentage of calendar time with agent activity.
+                  <strong>Загрузка:</strong> Percentage of calendar time with agent activity.
                 </p>
               </TooltipContent>
             </Tooltip>
@@ -109,7 +109,7 @@ export function WallTimeToggle({ period }: WallTimeToggleProps) {
           <span>{totalRuns}</span>
         </div>
         <div className="flex justify-between pt-1 border-t">
-          <span>Utilization</span>
+          <span>Загрузка</span>
           <span className="font-medium" style={{ color: efficiency > 10 ? '#22c55e' : efficiency > 3 ? '#f59e0b' : '#6b7280' }}>
             {efficiency.toFixed(1)}%
           </span>

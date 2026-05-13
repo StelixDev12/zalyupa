@@ -32,7 +32,7 @@ export function useCodexReview(taskId: string | undefined) {
     mutationFn: (input) => api.diff.runCodexReview(taskId!, input || {}),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
-      if (taskId) queryClient.invalidateQueries({ queryKey: ['task', taskId] });
+      if (taskId) queryClient.invalidateQueries({ queryKey: ['задача', taskId] });
     },
   });
 }

@@ -21,15 +21,15 @@ const shortcuts: { category: string; items: Shortcut[] }[] = [
     items: [
       { keys: ['c'], description: 'Create new task' },
       { keys: ['⌘⇧C'], description: 'Open agent chat' },
-      { keys: ['1'], description: 'Move to To Do' },
+      { keys: ['1'], description: 'Move to К выполнению' },
       { keys: ['2'], description: 'Move to Planning' },
-      { keys: ['3'], description: 'Move to In Progress' },
-      { keys: ['4'], description: 'Move to Blocked' },
-      { keys: ['5'], description: 'Move to Done' },
+      { keys: ['3'], description: 'Move to В работе' },
+      { keys: ['4'], description: 'Move to Заблокировано' },
+      { keys: ['5'], description: 'Move to Готово' },
     ],
   },
   {
-    category: 'General',
+    category: 'Основные',
     items: [{ keys: ['?'], description: 'Toggle this help' }],
   },
 ];

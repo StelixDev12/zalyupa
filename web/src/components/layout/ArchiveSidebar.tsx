@@ -242,7 +242,7 @@ export function ArchiveSidebar({ open, onOpenChange }: ArchiveSidebarProps) {
             <div className="flex items-center justify-between pr-8">
               <SheetTitle className="flex items-center gap-2">
                 <Archive className="h-5 w-5" />
-                Archive
+                Архив
                 {archivedTasks && archivedTasks.length > 0 && (
                   <Badge variant="secondary" className="ml-1">
                     {archivedTasks.length}
@@ -275,10 +275,10 @@ export function ArchiveSidebar({ open, onOpenChange }: ArchiveSidebarProps) {
             <div className="flex gap-2 mt-2">
               <Select value={typeFilter} onValueChange={setTypeFilter}>
                 <SelectTrigger className="flex-1">
-                  <SelectValue placeholder="Type" />
+                  <SelectValue placeholder="Тип" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Types</SelectItem>
+                  <SelectItem value="all">Все типы</SelectItem>
                   {Object.entries(typeLabels).map(([type, label]) => (
                     <SelectItem key={type} value={type}>
                       {typeIcons[type as TaskType]} {label}
@@ -290,10 +290,10 @@ export function ArchiveSidebar({ open, onOpenChange }: ArchiveSidebarProps) {
               {projects.length > 0 && (
                 <Select value={projectFilter} onValueChange={setProjectFilter}>
                   <SelectTrigger className="flex-1">
-                    <SelectValue placeholder="Project" />
+                    <SelectValue placeholder="Проект" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">All Projects</SelectItem>
+                    <SelectItem value="all">Все проекты</SelectItem>
                     {projects.map((project) => (
                       <SelectItem key={project.id} value={project.id}>
                         {project.label}
@@ -323,7 +323,7 @@ export function ArchiveSidebar({ open, onOpenChange }: ArchiveSidebarProps) {
                 <div className="text-center text-muted-foreground py-8">
                   {archivedTasks?.length === 0
                     ? 'No archived tasks yet'
-                    : 'No tasks match your filters'}
+                    : 'Нет задач match your filters'}
                 </div>
               ) : (
                 <>

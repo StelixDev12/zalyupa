@@ -25,7 +25,7 @@ import { cn } from '@/lib/utils';
 
 const COLLECTIONS: { id: SearchCollection; label: string }[] = [
   { id: 'tasks-active', label: 'Active' },
-  { id: 'tasks-archive', label: 'Archive' },
+  { id: 'tasks-archive', label: 'Архив' },
   { id: 'docs', label: 'Docs' },
 ];
 
@@ -147,7 +147,7 @@ export function SearchDialog({ open, onOpenChange, onTaskOpen }: SearchDialogPro
               ) : (
                 <Search className="h-4 w-4" aria-hidden="true" />
               )}
-              Search
+              Поиск
             </Button>
           </form>
 

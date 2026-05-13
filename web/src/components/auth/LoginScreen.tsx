@@ -35,7 +35,7 @@ export function LoginScreen() {
     const result = await login(password, rememberMe);
     
     if (!result.success) {
-      setError(result.error || 'Invalid password');
+      setError(result.error || 'Неверный пароль');
     }
     
     setIsSubmitting(false);
@@ -53,7 +53,7 @@ export function LoginScreen() {
     if (result.success && result.recoveryKey) {
       setNewRecoveryKey(result.recoveryKey);
     } else {
-      setError(result.error || 'Recovery failed');
+      setError(result.error || 'Восстановление не удалось');
     }
     
     setIsSubmitting(false);
@@ -85,13 +85,13 @@ export function LoginScreen() {
   // Show new recovery key after successful password reset
   if (newRecoveryKey) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-4">
+      <div className="min-h-screen flex">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center space-y-2">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 mb-4">
               <Key className="w-8 h-8" />
             </div>
-            <h1 className="text-2xl font-bold">Password Reset Complete</h1>
+            <h1 className="text-2xl font-bold">Пароль успешно сброшен</h1>
             <p className="text-muted-foreground">
               Save your new recovery key - you'll need it if you forget your password again.
             </p>
@@ -104,7 +104,7 @@ export function LoginScreen() {
             <div className="flex gap-2">
               <Button variant="outline" className="flex-1" onClick={copyRecoveryKey}>
                 {copiedKey ? <Check className="w-4 h-4 mr-2" /> : <Copy className="w-4 h-4 mr-2" />}
-                {copiedKey ? 'Copied!' : 'Copy'}
+                {copiedKey ? 'Скопировано!' : 'Копировать'}
               </Button>
               <Button variant="outline" className="flex-1" onClick={downloadRecoveryKey}>
                 <Download className="w-4 h-4 mr-2" />
@@ -142,13 +142,13 @@ export function LoginScreen() {
     const isValid = recoveryKey && newPassword.length >= 8 && passwordsMatch;
     
     return (
-      <div className="min-h-screen flex items-center justify-center bg-background p-4">
+      <div className="min-h-screen flex">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center space-y-2">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-500/10 text-amber-500 mb-4">
               <Key className="w-8 h-8" />
             </div>
-            <h1 className="text-2xl font-bold">Reset Password</h1>
+            <h1 className="text-2xl font-bold">Сбросить пароль</h1>
             <p className="text-muted-foreground">
               Enter your recovery key and a new password.
             </p>
@@ -156,7 +156,7 @@ export function LoginScreen() {
 
           <form onSubmit={handleRecover} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="recovery-key">Recovery Key</Label>
+              <Label htmlFor="recovery-key">Ключ восстановления</Label>
               <Input
                 id="recovery-key"
                 type="text"
@@ -169,14 +169,14 @@ export function LoginScreen() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="new-password">New Password</Label>
+              <Label htmlFor="new-password">Новый пароль</Label>
               <div className="relative">
                 <Input
                   id="new-password"
                   type={showPassword ? 'text' : 'password'}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  placeholder="Enter new password (8+ characters)"
+                  placeholder="Новый пароль (от 8 символов)"
                   className="pr-10"
                 />
                 <button
@@ -190,16 +190,16 @@ export function LoginScreen() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="confirm-new-password">Confirm New Password</Label>
+              <Label htmlFor="confirm-new-password">Подтвердите новый пароль</Label>
               <Input
                 id="confirm-new-password"
                 type={showPassword ? 'text' : 'password'}
                 value={confirmNewPassword}
                 onChange={(e) => setConfirmNewPassword(e.target.value)}
-                placeholder="Confirm new password"
+                placeholder="Подтвердите новый пароль"
               />
               {confirmNewPassword && !passwordsMatch && (
-                <p className="text-xs text-destructive">Passwords do not match</p>
+                <p className="text-xs text-destructive">Пароли не совпадают</p>
               )}
             </div>
 
@@ -210,7 +210,7 @@ export function LoginScreen() {
             )}
 
             <Button type="submit" className="w-full" disabled={!isValid || isSubmitting}>
-              {isSubmitting ? 'Resetting...' : 'Reset Password'}
+              {isSubmitting ? 'Сброс...' : 'Сбросить пароль'}
             </Button>
 
             <button
@@ -231,73 +231,108 @@ export function LoginScreen() {
 
   // Login form
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
-            <Lock className="w-8 h-8" />
-          </div>
-          <h1 className="text-2xl font-bold">Welcome Back</h1>
-          <p className="text-muted-foreground">
-            Enter your password to access Veritas Kanban.
-          </p>
+    <div className="min-h-screen flex bg-[#F0F0F0]">
+      {/* Левая тёмная панель */}
+      <div className="hidden lg:flex lg:w-[45%] items-center justify-center relative overflow-hidden">
+        {/* Тёмный большой круг */}
+        <div className="absolute left-[-10%] top-[10%] w-[85%] h-[80%] rounded-full bg-[#1A1A1A]" />
+        {/* Серый большой круг */}
+        <div className="absolute left-[15%] top-[35%] w-[75%] h-[70%] rounded-full bg-[#C8C8C8]" />
+        {/* Точечный круг (орнамент) */}
+        <div className="absolute left-[3%] top-[22%] z-10">
+          <svg width="260" height="260" viewBox="0 0 260 260">
+            {Array.from({length: 12}).map((_, ring) =>
+              Array.from({length: Math.round((ring + 3) * 6)}).map((_, dot) => {
+                const r = (ring + 2) * 11;
+                const angle = (dot / Math.round((ring + 3) * 6)) * 2 * Math.PI;
+                const x = 130 + r * Math.cos(angle);
+                const y = 130 + r * Math.sin(angle);
+                const opacity = Math.max(0.08, 0.9 - ring * 0.075);
+                const size = Math.max(1.5, 4 - ring * 0.22);
+                return <circle key={`${ring}-${dot}`} cx={x} cy={y} r={size} fill="white" opacity={opacity} />;
+              })
+            )}
+          </svg>
         </div>
+      </div>
 
-        <form onSubmit={handleLogin} className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <div className="relative">
-              <Input
-                id="password"
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
-                className="pr-10"
-                autoFocus
-              />
+      {/* Правая панель */}
+      <div className="flex-1 flex items-center justify-center p-8 bg-[#F0F0F0]">
+        <div className="w-full max-w-[360px]">
+          {/* Иконка пользователя над карточкой */}
+          <div className="flex justify-center mb-[-28px] relative z-10">
+            <div className="w-14 h-14 rounded-full bg-white shadow-md flex items-center justify-center border-4 border-[#F0F0F0]">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#1A1A1A">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+            </div>
+          </div>
+
+          {/* Карточка */}
+          <div className="bg-white rounded-2xl shadow-sm pt-12 pb-8 px-8">
+            <h1 className="text-xl font-bold text-[#1A1A1A] mb-1">Добро пожаловать</h1>
+            <p className="text-sm text-[#9CA3AF] mb-6">
+              Введите пароль для доступа к Veritas Kanban.
+            </p>
+
+            <form onSubmit={handleLogin} className="space-y-3">
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9CA3AF]" />
+                <Input
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Пароль"
+                  className="pl-9 pr-10 h-11 rounded-xl bg-[#F4F4F6] border-0 focus-visible:ring-1 focus-visible:ring-[#E8333A] text-[#1A1A1A] placeholder:text-[#9CA3AF]"
+                  autoFocus
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9CA3AF] hover:text-[#1A1A1A]"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="remember-me"
+                  checked={rememberMe}
+                  onCheckedChange={(checked) => setRememberMe(!!checked)}
+                />
+                <Label htmlFor="remember-me" className="text-sm cursor-pointer text-[#6B7280]">
+                  Запомнить меня на 30 дней
+                </Label>
+              </div>
+
+              {error && (
+                <div className="p-3 bg-red-50 rounded-xl text-sm text-[#E8333A]">
+                  {error}
+                </div>
+              )}
+
+              <div className="flex justify-end pt-1">
+                <Button
+                  type="submit"
+                  className="px-6 h-11 rounded-xl bg-[#E8333A] hover:bg-[#d02d33] text-white font-semibold"
+                  disabled={!password || isSubmitting}
+                >
+                  {isSubmitting ? 'Вход...' : 'Продолжить'}
+                </Button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                onClick={() => { setShowRecovery(true); setError(null); }}
+                className="w-full text-sm text-[#E8333A] hover:underline text-center pt-1"
               >
-                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                Забыли пароль?
               </button>
-            </div>
+            </form>
           </div>
-
-          <div className="flex items-center space-x-2">
-            <Checkbox
-              id="remember-me"
-              checked={rememberMe}
-              onCheckedChange={(checked) => setRememberMe(!!checked)}
-            />
-            <Label htmlFor="remember-me" className="text-sm cursor-pointer">
-              Remember me for 30 days
-            </Label>
-          </div>
-
-          {error && (
-            <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-sm text-destructive">
-              {error}
-            </div>
-          )}
-
-          <Button type="submit" className="w-full" disabled={!password || isSubmitting}>
-            {isSubmitting ? 'Logging in...' : 'Login'}
-          </Button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setShowRecovery(true);
-              setError(null);
-            }}
-            className="w-full text-sm text-muted-foreground hover:text-foreground"
-          >
-            Forgot password?
-          </button>
-        </form>
+        </div>
       </div>
     </div>
   );

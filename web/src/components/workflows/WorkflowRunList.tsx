@@ -90,7 +90,7 @@ export function WorkflowRunList({ workflowId, onBack }: WorkflowRunListProps) {
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="sm" onClick={onBack}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Workflows
+            Back to Процессы
           </Button>
           <h1 className="text-2xl font-bold">Workflow Runs</h1>
           <Badge variant="secondary">{filteredRuns.length} runs</Badge>
@@ -105,7 +105,7 @@ export function WorkflowRunList({ workflowId, onBack }: WorkflowRunListProps) {
             <SelectItem value="running">Running</SelectItem>
             <SelectItem value="completed">Completed</SelectItem>
             <SelectItem value="failed">Failed</SelectItem>
-            <SelectItem value="blocked">Blocked</SelectItem>
+            <SelectItem value="blocked">Заблокировано</SelectItem>
             <SelectItem value="pending">Pending</SelectItem>
           </SelectContent>
         </Select>
@@ -170,7 +170,7 @@ function RunCard({ run, onClick }: RunCardProps) {
     blocked: {
       icon: AlertCircle,
       color: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-      label: 'Blocked',
+      label: 'Заблокировано',
     },
   };
 

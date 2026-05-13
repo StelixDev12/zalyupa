@@ -25,7 +25,7 @@ function PageFallback({ error, onRetry: _onRetry }: Omit<ErrorFallbackProps, 'le
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold text-foreground">Something went wrong</h1>
+          <h1 className="text-2xl font-bold text-foreground">Произошла ошибка</h1>
           <p className="text-sm text-muted-foreground">
             An unexpected error prevented the application from loading.
           </p>
@@ -139,7 +139,7 @@ function WidgetFallback({ onRetry }: Omit<ErrorFallbackProps, 'level'>) {
   return (
     <div className="flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground">
       <AlertCircle className="h-3.5 w-3.5 text-red-400 flex-shrink-0" />
-      <span>Failed to render</span>
+      <span>Ошибка отображения</span>
       <button onClick={onRetry} className="text-xs text-primary hover:underline underline-offset-2">
         Retry
       </button>

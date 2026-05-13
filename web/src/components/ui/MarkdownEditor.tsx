@@ -203,7 +203,7 @@ export function MarkdownEditor({
         </div>
         <TabsList className="ml-auto">
           <TabsTrigger value="edit" className="text-xs">
-            Edit
+            Редактировать
           </TabsTrigger>
           <TabsTrigger value="preview" className="text-xs">
             Preview
@@ -232,7 +232,7 @@ export function MarkdownEditor({
           )}
           style={{ minHeight, maxHeight }}
         >
-          {previewContent ? <MarkdownRenderer content={value} /> : <span>Nothing to preview</span>}
+          {previewContent ? <MarkdownRenderer content={value} /> : <span>Нет данных для предпросмотра</span>}
         </div>
       </TabsContent>
     </Tabs>

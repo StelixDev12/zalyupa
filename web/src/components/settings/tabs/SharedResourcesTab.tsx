@@ -11,7 +11,7 @@ const TYPE_OPTIONS: Array<{
   { key: 'guideline', label: 'Guideline' },
   { key: 'skill', label: 'Skill' },
   { key: 'config', label: 'Config' },
-  { key: 'template', label: 'Template' },
+  { key: 'template', label: 'Шаблон' },
 ];
 
 export function SharedResourcesTab() {
@@ -43,7 +43,7 @@ export function SharedResourcesTab() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <SectionHeader title="Shared Resources" onReset={resetSharedResources} />
+        <SectionHeader title="Общие ресурсы" onReset={resetSharedResources} />
         <SaveIndicator isPending={isPending} />
       </div>
       <p className="text-sm text-muted-foreground -mt-2">

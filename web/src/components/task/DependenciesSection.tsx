@@ -103,7 +103,7 @@ export function DependenciesSection({
       }
     } catch (error) {
       toast({
-        title: 'Error',
+        title: 'Ошибка',
         description: error instanceof Error ? error.message : 'Failed to add dependency',
         variant: 'destructive',
       });
@@ -129,7 +129,7 @@ export function DependenciesSection({
       });
     } catch (error) {
       toast({
-        title: 'Error',
+        title: 'Ошибка',
         description: 'Failed to remove dependency',
         variant: 'destructive',
       });
@@ -146,7 +146,7 @@ export function DependenciesSection({
         {isCurrentlyBlocked && (
           <Badge variant="destructive" className="text-xs">
             <Ban className="h-3 w-3 mr-1" aria-hidden="true" />
-            Blocked
+            Заблокировано
           </Badge>
         )}
       </div>
@@ -225,7 +225,7 @@ export function DependenciesSection({
               onClick={() => setIsAddingDependsOn(false)}
               aria-label="Cancel adding dependency"
             >
-              Cancel
+              Отмена
             </Button>
           </div>
         ) : (
@@ -299,7 +299,7 @@ export function DependenciesSection({
               onClick={() => setIsAddingBlocks(false)}
               aria-label="Cancel adding blocker"
             >
-              Cancel
+              Отмена
             </Button>
           </div>
         ) : (

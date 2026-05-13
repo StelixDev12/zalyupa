@@ -100,7 +100,7 @@ export function UserMenu({ onOpenSecuritySettings }: UserMenuProps) {
             className="w-full flex items-center gap-2 px-3 py-2 text-sm rounded-md hover:bg-accent transition-colors"
           >
             <Shield className="h-4 w-4" />
-            Security Settings
+            Security Настройки
           </button>
           
           <button

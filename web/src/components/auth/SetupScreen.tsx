@@ -15,11 +15,11 @@ function getPasswordStrength(password: string): { score: number; label: string; 
   if (/\d/.test(password)) score++;
   if (/[^a-zA-Z0-9]/.test(password)) score++;
   
-  if (score <= 1) return { score, label: 'Weak', color: 'bg-red-500' };
-  if (score <= 2) return { score, label: 'Fair', color: 'bg-orange-500' };
-  if (score <= 3) return { score, label: 'Good', color: 'bg-yellow-500' };
-  if (score <= 4) return { score, label: 'Strong', color: 'bg-green-500' };
-  return { score, label: 'Very Strong', color: 'bg-emerald-500' };
+  if (score <= 1) return { score, label: 'Слабый', color: 'bg-red-500' };
+  if (score <= 2) return { score, label: 'Средний', color: 'bg-orange-500' };
+  if (score <= 3) return { score, label: 'Хороший', color: 'bg-yellow-500' };
+  if (score <= 4) return { score, label: 'Надёжный', color: 'bg-green-500' };
+  return { score, label: 'Очень надёжный', color: 'bg-emerald-500' };
 }
 
 export function SetupScreen() {
@@ -51,7 +51,7 @@ export function SetupScreen() {
     if (result.success && result.recoveryKey) {
       setRecoveryKey(result.recoveryKey);
     } else {
-      setError(result.error || 'Setup failed');
+      setError(result.error || 'Ошибка настройки');
     }
     
     setIsSubmitting(false);
@@ -89,7 +89,7 @@ export function SetupScreen() {
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 mb-4">
               <Key className="w-8 h-8" />
             </div>
-            <h1 className="text-2xl font-bold">Save Your Recovery Key</h1>
+            <h1 className="text-2xl font-bold">Сохраните ключ восстановления</h1>
             <p className="text-muted-foreground">
               This is the only way to recover your account if you forget your password.
             </p>
@@ -102,7 +102,7 @@ export function SetupScreen() {
             <div className="flex gap-2">
               <Button variant="outline" className="flex-1" onClick={copyRecoveryKey}>
                 {copiedKey ? <Check className="w-4 h-4 mr-2" /> : <Copy className="w-4 h-4 mr-2" />}
-                {copiedKey ? 'Copied!' : 'Copy'}
+                {copiedKey ? 'Скопировано!' : 'Копировать'}
               </Button>
               <Button variant="outline" className="flex-1" onClick={downloadRecoveryKey}>
                 <Download className="w-4 h-4 mr-2" />
@@ -141,7 +141,7 @@ export function SetupScreen() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4">
             <Shield className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-bold">Secure Your Board</h1>
+          <h1 className="text-2xl font-bold">Защита доски</h1>
           <p className="text-muted-foreground">
             Create a password to protect your Veritas Kanban board.
           </p>
@@ -149,14 +149,14 @@ export function SetupScreen() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">Пароль</Label>
             <div className="relative">
               <Input
                 id="password"
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password (8+ characters)"
+                placeholder="Пароль (от 8 символов)"
                 className="pr-10"
                 autoFocus
               />
@@ -188,16 +188,16 @@ export function SetupScreen() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="confirm-password">Confirm Password</Label>
+            <Label htmlFor="confirm-password">Подтвердите пароль</Label>
             <Input
               id="confirm-password"
               type={showPassword ? 'text' : 'password'}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Confirm password"
+              placeholder="Подтвердите пароль"
             />
             {confirmPassword && !passwordsMatch && (
-              <p className="text-xs text-destructive">Passwords do not match</p>
+              <p className="text-xs text-destructive">Пароли не совпадают</p>
             )}
           </div>
 
@@ -208,7 +208,7 @@ export function SetupScreen() {
           )}
 
           <Button type="submit" className="w-full" disabled={!isValid || isSubmitting}>
-            {isSubmitting ? 'Creating...' : 'Create Password'}
+            {isSubmitting ? 'Создание...' : 'Создать пароль'}
           </Button>
         </form>
       </div>

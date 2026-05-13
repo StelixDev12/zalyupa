@@ -30,21 +30,21 @@ const STATE_CONFIG: Record<AgentState, StateConfig> = {
     color: '#6b7280',
     bgColor: 'rgba(107, 114, 128, 0.2)',
     animation: '',
-    label: 'Idle',
+    label: 'Ожидание',
     icon: PauseCircle,
   },
   working: {
     color: '#22c55e',
     bgColor: 'rgba(34, 197, 94, 0.2)',
     animation: 'pulse',
-    label: 'Working',
+    label: 'В работе',
     icon: PlayCircle,
   },
   thinking: {
     color: '#f59e0b',
     bgColor: 'rgba(245, 158, 11, 0.2)',
     animation: 'breathe',
-    label: 'Thinking',
+    label: 'Обдумывает',
     icon: Brain,
   },
   subagents: {
@@ -58,7 +58,7 @@ const STATE_CONFIG: Record<AgentState, StateConfig> = {
     color: '#ef4444',
     bgColor: 'rgba(239, 68, 68, 0.2)',
     animation: 'flash',
-    label: 'Error',
+    label: 'Ошибка',
     icon: AlertCircle,
   },
 };
@@ -150,7 +150,7 @@ function formatTimeAgo(timestamp: string): string {
   const now = new Date();
   const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
-  if (seconds < 60) return 'just now';
+  if (seconds < 60) return 'только что';
   if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
   if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
   return `${Math.floor(seconds / 86400)}d ago`;
@@ -385,11 +385,11 @@ export function AgentStatusIndicator({
             </p>
           )}
 
-          {/* Current Task */}
+          {/* Текущая задача */}
           {data?.activeTaskTitle && state !== 'idle' && (
             <div className="space-y-1">
               <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                Current Task
+                Текущая задача
               </div>
               <div className="text-sm font-medium">{data.activeTaskTitle}</div>
               {data.activeTask && (
@@ -427,12 +427,12 @@ export function AgentStatusIndicator({
                   onClick={onOpenActivityLog}
                   className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground uppercase tracking-wide hover:text-foreground transition-colors group w-full text-left"
                 >
-                  Recent Activity
+                  Recent Активность
                   <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </button>
               ) : (
                 <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                  Recent Activity
+                  Recent Активность
                 </div>
               )}
               <div className="space-y-1.5 max-h-[120px] overflow-y-auto">
@@ -486,7 +486,7 @@ export function AgentStatusIndicator({
 
           {/* Last Updated */}
           <div className="text-xs text-muted-foreground/60 pt-2 border-t border-border">
-            Last updated: {data?.lastUpdated ? formatTimeAgo(data.lastUpdated) : 'never'}
+            Last updated: {data?.lastUpdated ? formatTimeAgo(data.lastUpdated) : 'никогда'}
           </div>
 
           {/* Idle description at the bottom */}

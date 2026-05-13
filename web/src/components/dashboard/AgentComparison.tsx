@@ -237,7 +237,7 @@ export function AgentComparison({ project }: AgentComparisonProps) {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b text-muted-foreground text-left">
-                    <th className="pb-2 pr-4 font-medium">Agent</th>
+                    <th className="pb-2 pr-4 font-medium">Агент</th>
                     <th className="pb-2 px-2 font-medium text-right">
                       <SortHeader field="runs" label="Runs" />
                     </th>

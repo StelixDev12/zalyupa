@@ -112,13 +112,13 @@ function AlertsTable({
         <thead className="border-b bg-muted/40 text-left">
           <tr>
             <th className="px-4 py-3 font-medium">Severity</th>
-            <th className="px-4 py-3 font-medium">Agent</th>
+            <th className="px-4 py-3 font-medium">Агент</th>
             <th className="px-4 py-3 font-medium">Metric</th>
             <th className="px-4 py-3 font-medium">Current</th>
             <th className="px-4 py-3 font-medium">Baseline</th>
             <th className="px-4 py-3 font-medium">Z-Score</th>
             <th className="px-4 py-3 font-medium">Timestamp</th>
-            <th className="px-4 py-3 font-medium">Status</th>
+            <th className="px-4 py-3 font-medium">Статус</th>
           </tr>
         </thead>
         <tbody>
@@ -191,7 +191,7 @@ function BaselineTable({
       <table className="min-w-full text-sm">
         <thead className="border-b bg-muted/40 text-left">
           <tr>
-            <th className="px-4 py-3 font-medium">Agent</th>
+            <th className="px-4 py-3 font-medium">Агент</th>
             <th className="px-4 py-3 font-medium">Metric</th>
             <th className="px-4 py-3 font-medium">Mean</th>
             <th className="px-4 py-3 font-medium">Std Dev</th>
@@ -409,7 +409,7 @@ export function DriftMonitor({ onBack }: DriftMonitorProps) {
             <RefreshCw
               className={cn('mr-2 h-4 w-4', analyzeMutation.isPending && 'animate-spin')}
             />
-            Analyze Agent
+            Analyze Агент
           </Button>
         </div>
       </div>

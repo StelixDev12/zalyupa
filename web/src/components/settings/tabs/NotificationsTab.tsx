@@ -34,12 +34,12 @@ export function NotificationsTab() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <SectionHeader title="Notifications" onReset={resetNotifications} />
+        <SectionHeader title="Уведомления" onReset={resetNotifications} />
         <SaveIndicator isPending={isPending} />
       </div>
       <div className="divide-y">
         <ToggleRow
-          label="Enable Notifications"
+          label="Enable Уведомления"
           description="Master toggle for all notification sends"
           checked={
             settings.notifications?.enabled ?? DEFAULT_FEATURE_SETTINGS.notifications.enabled
@@ -50,7 +50,7 @@ export function NotificationsTab() {
           <>
             <ToggleRow
               label="Task Complete"
-              description="Notify when a task moves to Done"
+              description="Notify when a task moves to Готово"
               checked={
                 settings.notifications?.onTaskComplete ??
                 DEFAULT_FEATURE_SETTINGS.notifications.onTaskComplete
@@ -67,7 +67,7 @@ export function NotificationsTab() {
               onCheckedChange={(v) => updateNotifications('onAgentFailure', v)}
             />
             <ToggleRow
-              label="Blocked"
+              label="Заблокировано"
               description="Notify when a task is blocked"
               checked={
                 settings.notifications?.onReviewNeeded ??

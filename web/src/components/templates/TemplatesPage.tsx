@@ -97,7 +97,7 @@ export function TemplatesPage({ onBack }: TemplatesPageProps) {
       setTemplateToDelete(null);
     } catch (err) {
       toast({
-        title: 'Error',
+        title: 'Ошибка',
         description: 'Failed to delete template',
         variant: 'destructive',
       });
@@ -119,7 +119,7 @@ export function TemplatesPage({ onBack }: TemplatesPageProps) {
               <ArrowLeft className="h-4 w-4" />
             </Button>
             <div>
-              <h1 className="text-2xl font-bold">Task Templates</h1>
+              <h1 className="text-2xl font-bold">Task Шаблоны</h1>
               <p className="text-sm text-muted-foreground">
                 Create, manage, and organize task templates for your projects
               </p>
@@ -259,7 +259,7 @@ export function TemplatesPage({ onBack }: TemplatesPageProps) {
                             }}
                           >
                             <Edit2 className="h-3.5 w-3.5 mr-1" />
-                            Edit
+                            Редактировать
                           </Button>
                           <Button
                             variant="outline"
@@ -311,12 +311,12 @@ export function TemplatesPage({ onBack }: TemplatesPageProps) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Отмена</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteConfirm}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Delete
+              Удалить
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -337,7 +337,7 @@ export function TemplatesPage({ onBack }: TemplatesPageProps) {
                 <TemplatePreviewPanel template={selectedTemplate} />
                 <div className="mt-6 flex justify-end">
                   <Button variant="outline" onClick={() => setShowPreview(false)}>
-                    Close
+                    Закрыть
                   </Button>
                 </div>
               </div>

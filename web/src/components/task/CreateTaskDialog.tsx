@@ -202,7 +202,7 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
       <DialogContent className="sm:max-w-[500px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle>Create New Task</DialogTitle>
+            <DialogTitle>Create Новая задача</DialogTitle>
           </DialogHeader>
 
           {/* Template selector */}
@@ -211,7 +211,7 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4 text-muted-foreground" />
-                  <Label className="text-sm">Template</Label>
+                  <Label className="text-sm">Шаблон</Label>
                 </div>
                 <Button
                   type="button"
@@ -231,7 +231,7 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
                   <div className="flex items-start gap-2">
                     <Info className="h-4 w-4 text-blue-500 mt-0.5 flex-shrink-0" />
                     <div className="space-y-1.5">
-                      <p className="font-medium text-sm">Using Templates</p>
+                      <p className="font-medium text-sm">Using Шаблоны</p>
                       <ul className="space-y-1 text-xs text-muted-foreground">
                         <li>
                           • <strong>Simple templates</strong> pre-fill task fields and can include
@@ -320,7 +320,7 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
                 </div>
 
                 <div className="grid gap-2">
-                  <Label htmlFor="description">Description</Label>
+                  <Label htmlFor="description">Описание</Label>
                   <Textarea
                     id="description"
                     value={description}
@@ -398,7 +398,7 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="grid gap-2">
-                    <Label htmlFor="type">Type</Label>
+                    <Label htmlFor="type">Тип</Label>
                     <Select value={type} onValueChange={setType}>
                       <SelectTrigger>
                         <SelectValue />
@@ -420,7 +420,7 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
                   </div>
 
                   <div className="grid gap-2">
-                    <Label htmlFor="priority">Priority</Label>
+                    <Label htmlFor="priority">Приоритет</Label>
                     <Select value={priority} onValueChange={(v) => setPriority(v as TaskPriority)}>
                       <SelectTrigger>
                         <SelectValue />
@@ -451,14 +451,14 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
                         <SelectValue placeholder="Select project..." />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="__none__">No project</SelectItem>
+                        <SelectItem value="__none__">Без проекта</SelectItem>
                         {projects.map((proj) => (
                           <SelectItem key={proj.id} value={proj.id}>
                             {proj.label}
                           </SelectItem>
                         ))}
                         <SelectItem value="__new__" className="text-primary">
-                          + New Project
+                          + New Проект
                         </SelectItem>
                       </SelectContent>
                     </Select>
@@ -491,7 +491,7 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
                         Add
                       </Button>
                       <Button type="button" size="sm" variant="outline" onClick={hideNewProject}>
-                        Cancel
+                        Отмена
                       </Button>
                     </div>
                   )}
@@ -508,7 +508,7 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
                         <SelectValue placeholder="No sprint" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="__none__">No Sprint</SelectItem>
+                        <SelectItem value="__none__">Без спринта</SelectItem>
                         {sprints.map((s) => (
                           <SelectItem key={s.id} value={s.id}>
                             {s.label}
@@ -519,7 +519,7 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
                   </div>
 
                   <div className="grid gap-2">
-                    <Label>Agent</Label>
+                    <Label>Агент</Label>
                     <Select value={agent || 'auto'} onValueChange={setAgent}>
                       <SelectTrigger>
                         <SelectValue />
@@ -579,10 +579,10 @@ export function CreateTaskDialog({ open, onOpenChange }: CreateTaskDialogProps) 
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Cancel
+              Отмена
             </Button>
             <Button type="submit" disabled={!canSubmit(isBlueprint) || isCreating}>
-              {isCreating ? 'Creating...' : isBlueprint ? 'Create Tasks' : 'Create Task'}
+              {isCreating ? 'Создание...' : isBlueprint ? 'Create Tasks' : 'Create Task'}
             </Button>
           </DialogFooter>
         </form>

@@ -71,7 +71,7 @@ export function AddTemplateForm({ onClose }: { onClose: () => void }) {
             <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g., Bug Fix" />
           </div>
           <div className="grid gap-2">
-            <Label>Description</Label>
+            <Label>Описание</Label>
             <Input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="e.g., Template for bug fixes" />
           </div>
         </div>
@@ -107,7 +107,7 @@ export function AddTemplateForm({ onClose }: { onClose: () => void }) {
             </Select>
           </div>
           <div className="grid gap-2">
-            <Label>Default Priority</Label>
+            <Label>Default Приоритет</Label>
             <Select value={priority} onValueChange={(v) => setPriority(v as TaskPriority)}>
               <SelectTrigger><SelectValue placeholder="Any" /></SelectTrigger>
               <SelectContent>
@@ -120,11 +120,11 @@ export function AddTemplateForm({ onClose }: { onClose: () => void }) {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="grid gap-2">
-            <Label>Default Project</Label>
+            <Label>Default Проект</Label>
             <Input value={project} onChange={(e) => setProject(e.target.value)} placeholder="e.g., rubicon" />
           </div>
           <div className="grid gap-2">
-            <Label>Preferred Agent</Label>
+            <Label>Preferred Агент</Label>
             <Select value={agent} onValueChange={(v) => setAgent(v as AgentType)}>
               <SelectTrigger><SelectValue placeholder="Any" /></SelectTrigger>
               <SelectContent>
@@ -143,9 +143,9 @@ export function AddTemplateForm({ onClose }: { onClose: () => void }) {
         </div>
       </div>
       <div className="flex justify-end gap-2">
-        <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
+        <Button type="button" variant="outline" onClick={onClose}>Отмена</Button>
         <Button type="submit" disabled={!name.trim() || createTemplate.isPending}>
-          {createTemplate.isPending ? 'Creating...' : 'Create Template'}
+          {createTemplate.isPending ? 'Создание...' : 'Create Template'}
         </Button>
       </div>
     </form>
@@ -184,8 +184,8 @@ export function TemplateItem({ template }: { template: TaskTemplate }) {
             <AlertDialogDescription>This will delete "{template.name}".</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={() => deleteTemplate.mutate(template.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Delete</AlertDialogAction>
+            <AlertDialogCancel>Отмена</AlertDialogCancel>
+            <AlertDialogAction onClick={() => deleteTemplate.mutate(template.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Удалить</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

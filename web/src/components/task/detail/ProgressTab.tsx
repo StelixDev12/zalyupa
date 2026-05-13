@@ -51,12 +51,12 @@ export function ProgressTab({ task }: ProgressTabProps) {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <FileText className="h-4 w-4 text-muted-foreground" />
-          <h3 className="text-sm font-medium">Progress Notes</h3>
+          <h3 className="text-sm font-medium">Заметки о прогрессе</h3>
         </div>
         {!isEditing && (
           <Button variant="outline" size="sm" onClick={handleEdit}>
             <Pencil className="h-3 w-3 mr-1" />
-            Edit
+            Редактировать
           </Button>
         )}
       </div>
@@ -83,11 +83,11 @@ export function ProgressTab({ task }: ProgressTabProps) {
           <div className="flex gap-2">
             <Button size="sm" onClick={handleSave} disabled={updateProgress.isPending}>
               <Save className="h-3 w-3 mr-1" />
-              {updateProgress.isPending ? 'Saving...' : 'Save'}
+              {updateProgress.isPending ? 'Saving...' : 'Сохранить'}
             </Button>
             <Button variant="outline" size="sm" onClick={handleCancel}>
               <X className="h-3 w-3 mr-1" />
-              Cancel
+              Отмена
             </Button>
           </div>
         </div>
@@ -99,7 +99,7 @@ export function ProgressTab({ task }: ProgressTabProps) {
           {isEmpty ? (
             <div className="text-center text-muted-foreground py-8">
               <FileText className="h-12 w-12 mx-auto mb-3 opacity-50" />
-              <p className="text-sm mb-1">No progress notes yet</p>
+              <p className="text-sm mb-1">Заметок о прогрессе пока нет</p>
               <p className="text-xs">
                 Click Edit to add learnings, issues, and next steps for future sessions
               </p>
@@ -114,10 +114,10 @@ export function ProgressTab({ task }: ProgressTabProps) {
       <div className="text-xs text-muted-foreground border-t pt-3">
         <p className="font-medium mb-1">💡 Progress Notes Best Practices:</p>
         <ul className="list-disc list-inside space-y-1 ml-2">
-          <li>Document key learnings and insights discovered during work</li>
-          <li>Track issues encountered and their solutions</li>
-          <li>List next steps for future sessions to pick up where you left off</li>
-          <li>Use markdown sections (##) to organize by category</li>
+          <li>Записывайте ключевые выводы и инсайты в процессе работы</li>
+          <li>Фиксируйте возникающие проблемы и их решения</li>
+          <li>Перечисляйте следующие шаги, чтобы продолжить с того места, где остановились</li>
+          <li>Используйте разделы markdown (##) для организации по категориям</li>
         </ul>
       </div>
     </div>

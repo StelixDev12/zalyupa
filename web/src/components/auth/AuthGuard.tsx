@@ -17,7 +17,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center space-y-4">
           <Loader2 className="w-8 h-8 animate-spin mx-auto text-primary" />
-          <p className="text-muted-foreground">Loading...</p>
+          <p className="text-muted-foreground">Загрузка...</p>
         </div>
       </div>
     );
@@ -29,7 +29,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <div className="text-center space-y-4 max-w-md">
           <div className="text-destructive text-6xl">⚠️</div>
-          <h1 className="text-xl font-bold">Connection Error</h1>
+          <h1 className="text-xl font-bold">Ошибка соединения</h1>
           <p className="text-muted-foreground">{error}</p>
           <button
             onClick={() => window.location.reload()}

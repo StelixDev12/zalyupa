@@ -154,7 +154,7 @@ export function AgentPanel({ task }: AgentPanelProps) {
       <div className="space-y-2">
         <Label className="text-muted-foreground flex items-center gap-2">
           <Bot className="h-4 w-4" />
-          AI Agent
+          AI Агент
         </Label>
         <div className="flex items-center gap-2 text-sm text-muted-foreground p-3 rounded-md border border-dashed">
           <AlertCircle className="h-4 w-4" />
@@ -170,7 +170,7 @@ export function AgentPanel({ task }: AgentPanelProps) {
         <div className="flex items-center justify-between">
           <Label className="text-muted-foreground flex items-center gap-2">
             <Bot className="h-4 w-4" />
-            AI Agent
+            AI Агент
           </Label>
           <div className="flex items-center gap-2">
             {isConnected ? (
@@ -273,12 +273,12 @@ export function AgentPanel({ task }: AgentPanelProps) {
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogCancel>Отмена</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={handleStop}
                       className="bg-destructive text-destructive-foreground"
                     >
-                      Stop Agent
+                      Stop Агент
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
@@ -398,7 +398,7 @@ export function AgentPanel({ task }: AgentPanelProps) {
             <div className="flex items-center justify-between p-2 border-b bg-card">
               <span className="text-xs text-muted-foreground">Viewing: {viewingAttemptId}</span>
               <Button variant="ghost" size="sm" onClick={() => setViewingAttemptId(null)}>
-                Close
+                Закрыть
               </Button>
             </div>
             <div className="h-[200px] overflow-y-auto p-3 font-mono text-xs bg-zinc-950 text-zinc-200">

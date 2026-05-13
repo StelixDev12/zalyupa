@@ -204,7 +204,7 @@ export function TaskDetailPanel({
                 </TabsTrigger>
                 <TabsTrigger value="agent" className="flex-none px-3">
                   <Bot className="h-3 w-3" />
-                  Agent
+                  Агент
                 </TabsTrigger>
                 <TabsTrigger value="changes" disabled={!hasWorktree} className="flex-none px-3">
                   <FileDiff className="h-3 w-3" />

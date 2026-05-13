@@ -41,7 +41,7 @@ function DailySummaryPanel() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <span className="text-muted-foreground">Loading daily summary…</span>
+        <span className="text-muted-foreground">Загрузка сводки за день…</span>
       </div>
     );
   }
@@ -50,7 +50,7 @@ function DailySummaryPanel() {
     return (
       <div className="text-center py-16">
         <Coffee className="h-12 w-12 text-muted-foreground/30 mx-auto mb-3" />
-        <p className="text-lg font-medium text-muted-foreground">No data for today</p>
+        <p className="text-lg font-medium text-muted-foreground">Нет данных за сегодня</p>
       </div>
     );
   }
@@ -65,7 +65,7 @@ function DailySummaryPanel() {
         <div className="p-4 rounded-lg border bg-card">
           <div className="flex items-center gap-2 mb-2">
             <Zap className="h-5 w-5 text-green-500" />
-            <span className="text-sm text-muted-foreground">Active Time</span>
+            <span className="text-sm text-muted-foreground">Активное время</span>
           </div>
           <div className="text-2xl font-bold text-green-500">
             {formatDurationMs(summary.activeMs)}
@@ -74,7 +74,7 @@ function DailySummaryPanel() {
         <div className="p-4 rounded-lg border bg-card">
           <div className="flex items-center gap-2 mb-2">
             <Coffee className="h-5 w-5 text-muted-foreground" />
-            <span className="text-sm text-muted-foreground">Idle Time</span>
+            <span className="text-sm text-muted-foreground">Время простоя</span>
           </div>
           <div className="text-2xl font-bold text-muted-foreground">
             {formatDurationMs(summary.idleMs)}
@@ -83,7 +83,7 @@ function DailySummaryPanel() {
         <div className="p-4 rounded-lg border bg-card">
           <div className="flex items-center gap-2 mb-2">
             <ActivityIcon className="h-5 w-5 text-primary" />
-            <span className="text-sm text-muted-foreground">Utilization</span>
+            <span className="text-sm text-muted-foreground">Загрузка</span>
           </div>
           <div className="text-2xl font-bold">{activePercent}%</div>
         </div>
@@ -138,7 +138,7 @@ interface StatusHistoryPanelProps {
 interface UnifiedEntry {
   id: string;
   timestamp: string;
-  type: 'agent' | 'task';
+  type: 'agent' | 'задача';
   previousStatus: string;
   newStatus: string;
   taskId?: string;
@@ -179,7 +179,7 @@ function StatusHistoryPanel({ onTaskClick }: StatusHistoryPanelProps) {
         entries.push({
           id: activity.id,
           timestamp: activity.timestamp,
-          type: 'task',
+          type: 'задача',
           previousStatus: String(activity.details.from || 'unknown'),
           newStatus: String(activity.details.status || 'unknown'),
           taskId: activity.taskId,
@@ -207,7 +207,7 @@ function StatusHistoryPanel({ onTaskClick }: StatusHistoryPanelProps) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-16">
-        <span className="text-muted-foreground">Loading status history…</span>
+        <span className="text-muted-foreground">Загрузка истории статусов…</span>
       </div>
     );
   }
@@ -216,7 +216,7 @@ function StatusHistoryPanel({ onTaskClick }: StatusHistoryPanelProps) {
     return (
       <div className="text-center py-16">
         <ArrowRightLeft className="h-12 w-12 text-muted-foreground/30 mx-auto mb-3" />
-        <p className="text-lg font-medium text-muted-foreground">No status changes recorded</p>
+        <p className="text-lg font-medium text-muted-foreground">Изменений статусов не зафиксировано</p>
       </div>
     );
   }
@@ -249,7 +249,7 @@ function StatusHistoryPanel({ onTaskClick }: StatusHistoryPanelProps) {
             </div>
             <div className="space-y-1">
               {grouped[day].map((entry) => {
-                const isTaskStatus = entry.type === 'task';
+                const isTaskStatus = entry.type === 'задача';
                 // Color for task title based on entry type and status
                 const titleColor = isTaskStatus
                   ? entry.newStatus === 'done'
@@ -345,7 +345,7 @@ export function ActivityFeed({ onBack, onTaskClick }: ActivityFeedProps) {
         </Button>
         <div className="flex items-center gap-2">
           <ActivityIcon className="h-6 w-6 text-primary" />
-          <h2 className="text-2xl font-bold">Activity</h2>
+          <h2 className="text-2xl font-bold">Активность</h2>
         </div>
       </div>
 

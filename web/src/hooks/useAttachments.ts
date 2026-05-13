@@ -26,7 +26,7 @@ export function useUploadAttachment() {
     onSuccess: (_, { taskId }) => {
       // Invalidate both attachments and task queries
       queryClient.invalidateQueries({ queryKey: ['attachments', taskId] });
-      queryClient.invalidateQueries({ queryKey: ['task', taskId] });
+      queryClient.invalidateQueries({ queryKey: ['задача', taskId] });
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
     },
   });
@@ -45,7 +45,7 @@ export function useDeleteAttachment() {
     onSuccess: (_, { taskId }) => {
       // Invalidate both attachments and task queries
       queryClient.invalidateQueries({ queryKey: ['attachments', taskId] });
-      queryClient.invalidateQueries({ queryKey: ['task', taskId] });
+      queryClient.invalidateQueries({ queryKey: ['задача', taskId] });
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
     },
   });

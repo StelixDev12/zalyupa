@@ -232,7 +232,7 @@ export function ScoringProfiles({ onBack }: ScoringProfilesProps) {
               <ArrowLeft className="h-4 w-4" />
             </Button>
             <div>
-              <h1 className="text-2xl font-bold">Agent Output Scoring</h1>
+              <h1 className="text-2xl font-bold">Agent Output Оценки</h1>
               <p className="text-sm text-muted-foreground">
                 Manage scoring profiles and inspect evaluation trends over time
               </p>
@@ -331,7 +331,7 @@ export function ScoringProfiles({ onBack }: ScoringProfilesProps) {
                             onClick={() => handleDelete(selectedProfile)}
                           >
                             <Trash2 className="mr-2 h-4 w-4" />
-                            Delete
+                            Удалить
                           </Button>
                         )}
                       </div>
@@ -374,7 +374,7 @@ export function ScoringProfiles({ onBack }: ScoringProfilesProps) {
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-medium">Description</label>
+                    <label className="text-sm font-medium">Описание</label>
                     <Textarea
                       value={draft.description || ''}
                       onChange={(event) =>

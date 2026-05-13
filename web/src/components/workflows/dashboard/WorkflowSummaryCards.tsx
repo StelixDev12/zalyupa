@@ -20,7 +20,7 @@ export const WorkflowSummaryCards = memo(function WorkflowSummaryCards({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       <SummaryCard
-        title="Total Workflows"
+        title="Total Процессы"
         value={stats.totalWorkflows}
         icon={BarChart3}
         color="blue"

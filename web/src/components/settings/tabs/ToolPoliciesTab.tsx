@@ -192,7 +192,7 @@ export function ToolPoliciesTab() {
       <div>
         <h3 className="text-lg font-semibold flex items-center gap-2">
           <Shield className="h-5 w-5" />
-          Tool Policies
+          Tool Политики
         </h3>
         <p className="text-sm text-muted-foreground mt-1">
           Define which tools each agent role can access. Tool policies are applied when workflow
@@ -368,7 +368,7 @@ export function ToolPoliciesTab() {
             </div>
 
             <div>
-              <Label htmlFor="description">Description</Label>
+              <Label htmlFor="description">Описание</Label>
               <Textarea
                 id="description"
                 value={formDescription}
@@ -381,9 +381,9 @@ export function ToolPoliciesTab() {
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
-              Cancel
+              Отмена
             </Button>
-            <Button onClick={handleSavePolicy}>{isNew ? 'Create' : 'Save Changes'}</Button>
+            <Button onClick={handleSavePolicy}>{isNew ? 'Создать' : 'Save Changes'}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

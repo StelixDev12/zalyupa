@@ -57,7 +57,7 @@ function TemplatesTab() {
   return (
     <div className={styles.tab}>
       <div className={styles.header}>
-        <h3>Prompt Templates</h3>
+        <h3>Prompt Шаблоны</h3>
         <button onClick={() => { setIsEditing(true); resetForm(); }} className={styles.primaryBtn}>
           + New Template
         </button>
@@ -75,7 +75,7 @@ function TemplatesTab() {
             />
           </div>
           <div className={styles.formGroup}>
-            <label>Description</label>
+            <label>Описание</label>
             <input
               type="text"
               value={formData.description || ''}
@@ -90,7 +90,7 @@ function TemplatesTab() {
               onChange={(e) => setFormData({ ...formData, category: e.target.value as PromptCategory })}
             >
               <option value="system">System</option>
-              <option value="agent">Agent</option>
+              <option value="agent">Агент</option>
               <option value="tool">Tool</option>
               <option value="evaluation">Evaluation</option>
             </select>
@@ -106,10 +106,10 @@ function TemplatesTab() {
           </div>
           <div className={styles.formActions}>
             <button onClick={handleCreate} className={styles.primaryBtn} disabled={createMutation.isPending}>
-              {createMutation.isPending ? 'Creating...' : 'Create'}
+              {createMutation.isPending ? 'Создание...' : 'Создать'}
             </button>
             <button onClick={resetForm} className={styles.secondaryBtn}>
-              Cancel
+              Отмена
             </button>
           </div>
         </div>
@@ -133,7 +133,7 @@ function TemplatesTab() {
             </div>
             <div className={styles.itemActions}>
               <button onClick={(e) => { e.stopPropagation(); handleDelete(template.id); }} className={styles.dangerBtn}>
-                Delete
+                Удалить
               </button>
             </div>
           </div>
@@ -379,7 +379,7 @@ export function PromptRegistry() {
           className={`${styles.tab} ${activeTab === 'templates' ? styles.active : ''}`}
           onClick={() => setActiveTab('templates')}
         >
-          Templates
+          Шаблоны
         </button>
         <button
           className={`${styles.tab} ${activeTab === 'versions' ? styles.active : ''}`}

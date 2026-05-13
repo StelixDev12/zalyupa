@@ -141,7 +141,7 @@ export function PreviewPanel({ task, open, onOpenChange }: PreviewPanelProps) {
               <div className="text-center">
                 <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-muted-foreground" />
                 <p className="text-muted-foreground">
-                  {isStarting ? 'Starting dev server...' : 'Loading...'}
+                  {isStarting ? 'Starting dev server...' : 'Загрузка...'}
                 </p>
                 {isStarting && status && 'output' in status && status.output.length > 0 && (
                   <p className="text-xs text-muted-foreground mt-2 font-mono">

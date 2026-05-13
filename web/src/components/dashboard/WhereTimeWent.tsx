@@ -55,7 +55,7 @@ export function WhereTimeWent({ period }: WhereTimeWentProps) {
     const byProject = new Map<string, number>();
 
     for (const task of taskCost.tasks) {
-      const project = task.project || 'Unassigned';
+      const project = task.project || 'Не назначено';
       byProject.set(project, (byProject.get(project) || 0) + task.totalDurationMs);
     }
 

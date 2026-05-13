@@ -115,7 +115,7 @@ export function ApplyTemplateDialog({
       });
     }
 
-    // Description
+    // Описание
     if (template.taskDefaults.descriptionTemplate) {
       const interpolatedDescription = interpolateVariables(
         template.taskDefaults.descriptionTemplate,
@@ -124,7 +124,7 @@ export function ApplyTemplateDialog({
       const willChange = forceOverwrite || !task.description;
       fields.push({
         field: 'description',
-        label: 'Description',
+        label: 'Описание',
         before: task.description,
         after: interpolatedDescription,
         willChange,
@@ -136,31 +136,31 @@ export function ApplyTemplateDialog({
       const willChange = forceOverwrite || !task.type;
       fields.push({
         field: 'type',
-        label: 'Type',
+        label: 'Тип',
         before: task.type,
         after: template.taskDefaults.type,
         willChange,
       });
     }
 
-    // Priority
+    // Приоритет
     if (template.taskDefaults.priority) {
       const willChange = forceOverwrite || !task.priority;
       fields.push({
         field: 'priority',
-        label: 'Priority',
+        label: 'Приоритет',
         before: task.priority,
         after: template.taskDefaults.priority,
         willChange,
       });
     }
 
-    // Project
+    // Проект
     if (template.taskDefaults.project) {
       const willChange = forceOverwrite || !task.project;
       fields.push({
         field: 'project',
-        label: 'Project',
+        label: 'Проект',
         before: task.project,
         after: template.taskDefaults.project,
         willChange,
@@ -216,7 +216,7 @@ export function ApplyTemplateDialog({
     // Build update input based on merge strategy
     const updates: Record<string, unknown> = {};
 
-    // Description
+    // Описание
     if (template.taskDefaults.descriptionTemplate) {
       const interpolated = interpolateVariables(template.taskDefaults.descriptionTemplate, context);
       if (forceOverwrite || !task.description) {
@@ -229,12 +229,12 @@ export function ApplyTemplateDialog({
       updates.type = template.taskDefaults.type;
     }
 
-    // Priority
+    // Приоритет
     if (template.taskDefaults.priority && (forceOverwrite || !task.priority)) {
       updates.priority = template.taskDefaults.priority;
     }
 
-    // Project
+    // Проект
     if (template.taskDefaults.project && (forceOverwrite || !task.project)) {
       updates.project = template.taskDefaults.project;
     }
@@ -502,7 +502,7 @@ export function ApplyTemplateDialog({
 
         <DialogFooter>
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Отмена
           </Button>
           <Button type="button" onClick={handleApply} disabled={!template || updateTask.isPending}>
             {updateTask.isPending ? 'Applying...' : 'Apply Template'}

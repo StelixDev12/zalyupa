@@ -75,7 +75,7 @@ export function TaskDetailsTab({
     <div className="space-y-6">
       {/* Description */}
       <div className="space-y-2">
-        <Label className="text-muted-foreground">Description</Label>
+        <Label className="text-muted-foreground">Описание</Label>
         {readOnly ? (
           <div className="text-sm text-foreground/80 bg-muted/30 rounded-md p-3 min-h-[60px]">
             {task.description ? (
@@ -247,13 +247,13 @@ export function TaskDetailsTab({
             <div className="flex gap-2">
               <Button variant="outline" className="flex-1" onClick={handleArchive}>
                 <Archive className="h-4 w-4 mr-2" />
-                Archive
+                Архив
               </Button>
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <Button variant="destructive" className="flex-1">
                     <Trash2 className="h-4 w-4 mr-2" />
-                    Delete
+                    Удалить
                   </Button>
                 </AlertDialogTrigger>
                 <AlertDialogContent>
@@ -264,12 +264,12 @@ export function TaskDetailsTab({
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>
-                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogCancel>Отмена</AlertDialogCancel>
                     <AlertDialogAction
                       onClick={handleDelete}
                       className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     >
-                      Delete
+                      Удалить
                     </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>

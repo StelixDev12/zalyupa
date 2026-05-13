@@ -155,7 +155,7 @@ export function ArchivePage({ onBack }: ArchivePageProps) {
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Board
           </Button>
-          <h1 className="text-2xl font-bold">Archive</h1>
+          <h1 className="text-2xl font-bold">Архив</h1>
           <Badge variant="secondary">{filteredTasks.length} tasks</Badge>
           {archivedTasks.length !== filteredTasks.length && (
             <span className="text-sm text-muted-foreground">of {archivedTasks.length} total</span>
@@ -200,10 +200,10 @@ export function ArchivePage({ onBack }: ArchivePageProps) {
 
         <Select value={projectFilter} onValueChange={setProjectFilter}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="All Projects" />
+            <SelectValue placeholder="Все проекты" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Projects</SelectItem>
+            <SelectItem value="all">Все проекты</SelectItem>
             {projects.map((project) => (
               <SelectItem key={project.id} value={project.id}>
                 {project.label}
@@ -214,10 +214,10 @@ export function ArchivePage({ onBack }: ArchivePageProps) {
 
         <Select value={typeFilter} onValueChange={setTypeFilter}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="All Types" />
+            <SelectValue placeholder="Все типы" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Types</SelectItem>
+            <SelectItem value="all">Все типы</SelectItem>
             {taskTypes.map((type) => (
               <SelectItem key={type.id} value={type.id}>
                 {type.label}
@@ -263,7 +263,7 @@ export function ArchivePage({ onBack }: ArchivePageProps) {
       ) : filteredTasks.length === 0 ? (
         <div className="text-center py-12 text-muted-foreground">
           {search || projectFilter !== 'all' || typeFilter !== 'all'
-            ? 'No tasks match your filters'
+            ? 'Нет задач match your filters'
             : 'No archived tasks'}
         </div>
       ) : (
@@ -360,7 +360,7 @@ export function ArchivePage({ onBack }: ArchivePageProps) {
                     <div className="mt-4 pt-4 border-t space-y-3">
                       {task.description && (
                         <div>
-                          <h4 className="text-sm font-medium mb-1">Description</h4>
+                          <h4 className="text-sm font-medium mb-1">Описание</h4>
                           <p className="text-sm text-muted-foreground whitespace-pre-wrap">
                             {task.description}
                           </p>

@@ -100,7 +100,7 @@ export function DecisionExplorer({ onBack }: DecisionExplorerProps) {
             Back to Board
           </Button>
           <div>
-            <h1 className="text-2xl font-bold">Decision Audit Trail</h1>
+            <h1 className="text-2xl font-bold">Журнал решений</h1>
             <p className="text-sm text-muted-foreground">
               Review agent reasoning, assumptions, and parent decision lineage.
             </p>

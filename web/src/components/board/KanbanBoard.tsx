@@ -19,7 +19,7 @@ import {
 import { BulkActionsBar } from './BulkActionsBar';
 import { BoardSidebar } from './BoardSidebar';
 import { useBulkActions } from '@/hooks/useBulkActions';
-import { CheckSquare } from 'lucide-react';
+import { CheckSquare, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ArchiveSuggestionBanner } from './ArchiveSuggestionBanner';
 import FeatureErrorBoundary from '@/components/shared/FeatureErrorBoundary';
@@ -34,10 +34,10 @@ const Dashboard = lazy(() =>
 );
 
 const COLUMNS: { id: TaskStatus; title: string }[] = [
-  { id: 'todo', title: 'To Do' },
-  { id: 'in-progress', title: 'In Progress' },
-  { id: 'blocked', title: 'Blocked' },
-  { id: 'done', title: 'Done' },
+  { id: 'todo', title: 'К выполнению' },
+  { id: 'in-progress', title: 'В работе' },
+  { id: 'blocked', title: 'Заблокировано' },
+  { id: 'done', title: 'Готово' },
 ];
 
 export function KanbanBoard() {
@@ -209,7 +209,7 @@ export function KanbanBoard() {
     return (
       <div className="flex items-center justify-center h-96" role="alert">
         <div className="text-center space-y-2">
-          <div className="text-destructive font-medium">Error loading tasks</div>
+          <div className="text-destructive font-medium">Ошибка загрузки задач</div>
           <div className="text-sm text-muted-foreground">{error.message}</div>
         </div>
       </div>
@@ -218,6 +218,38 @@ export function KanbanBoard() {
 
   return (
     <>
+      {/* Поиск сверху */}
+      <div className="mb-4">
+        <div className="relative mb-4">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9CA3AF]" />
+          <button
+            onClick={() => {}}
+            className="w-full h-12 pl-11 pr-4 rounded-2xl bg-white border border-[#EBEBEB] text-left text-[#9CA3AF] text-sm shadow-sm hover:border-[#d0d0d0] transition-colors"
+          >
+            Поиск
+          </button>
+        </div>
+        {/* Вкладки */}
+        <div className="flex items-center gap-1">
+          {(['Аналитика','Компетенции','Задачи','Проекты','Выполненные задачи'] as const).map((tab) => (
+            <button
+              key={tab}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${tab === 'Задачи' ? 'bg-[#E8333A] text-white' : 'text-[#6B7280] hover:bg-white hover:text-[#1A1A1A]'}`}
+            >
+              {tab}
+            </button>
+          ))}
+          <div className="ml-auto relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9CA3AF]" />
+            <input
+              type="text"
+              placeholder="Поиск по ключевым словам"
+              className="pl-9 pr-4 h-9 rounded-full border border-[#EBEBEB] bg-white text-sm text-[#1A1A1A] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-1 focus:ring-[#E8333A] w-52"
+            />
+          </div>
+        </div>
+      </div>
+
       <div className="flex items-center gap-3 mb-4">
         <FilterBar tasks={tasks || []} filters={filters} onFiltersChange={setFilters} />
         {!isSelecting && (

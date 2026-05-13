@@ -183,7 +183,7 @@ export const SortableListItem = memo(function SortableListItem<
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {deleteInfo && !deleteInfo.allowed ? 'Cannot Delete' : 'Delete Item?'}
+              {deleteInfo && !deleteInfo.allowed ? 'Cannot Удалить' : 'Delete Item?'}
             </AlertDialogTitle>
             <AlertDialogDescription>
               {deleteInfo && deleteInfo.referenceCount > 0 && !deleteInfo.allowed ? (
@@ -201,13 +201,13 @@ export const SortableListItem = memo(function SortableListItem<
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Отмена</AlertDialogCancel>
             {(!deleteInfo || deleteInfo.allowed) && (
               <AlertDialogAction
                 onClick={handleDeleteConfirm}
                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               >
-                Delete
+                Удалить
               </AlertDialogAction>
             )}
           </AlertDialogFooter>

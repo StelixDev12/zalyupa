@@ -136,7 +136,7 @@ export function WorkflowDashboard({ onBack }: WorkflowDashboardProps) {
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="sm" onClick={onBack}>
             <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Workflows
+            Back to Процессы
           </Button>
           <h1 className="text-2xl font-bold">Workflow Dashboard</h1>
         </div>
@@ -208,7 +208,7 @@ export function WorkflowDashboard({ onBack }: WorkflowDashboardProps) {
               <SelectItem value="all">All Statuses</SelectItem>
               <SelectItem value="completed">Completed</SelectItem>
               <SelectItem value="failed">Failed</SelectItem>
-              <SelectItem value="blocked">Blocked</SelectItem>
+              <SelectItem value="blocked">Заблокировано</SelectItem>
               <SelectItem value="pending">Pending</SelectItem>
             </SelectContent>
           </Select>

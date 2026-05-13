@@ -83,7 +83,7 @@ function formatSize(bytes: number): string {
 
 function formatTimeAgo(ts: string): string {
   const seconds = Math.floor((Date.now() - new Date(ts).getTime()) / 1000);
-  if (seconds < 60) return 'just now';
+  if (seconds < 60) return 'только что';
   if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
   if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
   return `${Math.floor(seconds / 86400)}d ago`;
@@ -122,7 +122,7 @@ export function DocsViewer() {
     enabled: !!selectedPath,
   });
 
-  // Search
+  // Поиск
   const { data: searchResults = [] } = useQuery({
     queryKey: ['docs', 'search', searchQuery],
     queryFn: () => docsApi.search(searchQuery),
@@ -250,10 +250,10 @@ export function DocsViewer() {
             />
             <div className="flex gap-1">
               <button className="text-[10px] text-green-500 hover:underline" onClick={handleCreate}>
-                Create
+                Создать
               </button>
               <button className="text-[10px] text-muted-foreground hover:underline" onClick={() => setCreating(false)}>
-                Cancel
+                Отмена
               </button>
             </div>
           </div>
@@ -324,14 +324,14 @@ export function DocsViewer() {
                       disabled={saveMutation.isPending}
                     >
                       <Save className="w-3 h-3" />
-                      {saveMutation.isPending ? 'Saving...' : 'Save'}
+                      {saveMutation.isPending ? 'Saving...' : 'Сохранить'}
                     </button>
                     <button
                       className="flex items-center gap-1 text-xs px-2 py-1 rounded border hover:bg-muted transition-colors"
                       onClick={() => setEditing(false)}
                     >
                       <X className="w-3 h-3" />
-                      Cancel
+                      Отмена
                     </button>
                   </>
                 ) : (
@@ -341,7 +341,7 @@ export function DocsViewer() {
                       onClick={startEditing}
                     >
                       <Edit3 className="w-3 h-3" />
-                      Edit
+                      Редактировать
                     </button>
                     <button
                       className="flex items-center gap-1 text-xs px-2 py-1 rounded border hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 transition-colors"

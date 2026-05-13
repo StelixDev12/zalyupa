@@ -50,37 +50,37 @@ const STATE_CONFIG: Record<AgentState, StateConfig> = {
   idle: {
     color: '#6b7280',
     bgColor: 'rgba(107, 114, 128, 0.15)',
-    label: 'Idle',
+    label: 'Ожидание',
     icon: PauseCircle,
-    description: 'No agent active',
+    description: 'Нет активных агентов',
   },
   working: {
     color: '#22c55e',
     bgColor: 'rgba(34, 197, 94, 0.15)',
-    label: 'Working',
+    label: 'В работе',
     icon: PlayCircle,
-    description: 'Agent executing task',
+    description: 'Агент выполняет задачу',
   },
   thinking: {
     color: '#f59e0b',
     bgColor: 'rgba(245, 158, 11, 0.15)',
-    label: 'Thinking',
+    label: 'Обдумывает',
     icon: Brain,
-    description: 'Planning next action',
+    description: 'Планирование следующего шага',
   },
   subagents: {
     color: '#8b5cf6',
     bgColor: 'rgba(139, 92, 246, 0.15)',
-    label: 'Sub-Agents',
+    label: 'Субагенты',
     icon: Cpu,
-    description: 'Parallel execution',
+    description: 'Параллельное выполнение',
   },
   error: {
     color: '#ef4444',
     bgColor: 'rgba(239, 68, 68, 0.15)',
-    label: 'Error',
+    label: 'Ошибка',
     icon: AlertCircle,
-    description: 'Something went wrong',
+    description: 'Произошла ошибка',
   },
 };
 
@@ -99,7 +99,7 @@ function formatTimeAgo(timestamp: string): string {
   const date = new Date(timestamp);
   const now = new Date();
   const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);
-  if (seconds < 60) return 'just now';
+  if (seconds < 60) return 'только что';
   if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`;
   if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`;
   return `${Math.floor(seconds / 86400)}d ago`;
@@ -116,7 +116,7 @@ interface CounterProps {
 
 function Counter({ label, value, icon, color = 'text-muted-foreground' }: CounterProps) {
   return (
-    <div className="flex items-center gap-2 px-2 py-1.5 rounded-md bg-muted/30">
+    <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#F4F4F6] border border-[#EBEBEB]">
       <span className={color}>{icon}</span>
       <div className="min-w-0">
         <div className="text-lg font-bold leading-tight">{value}</div>
@@ -210,7 +210,7 @@ function AgentStatusPanel({ onTaskClick }: { onTaskClick?: (taskId: string) => v
       {state !== 'idle' && (
         <div className="space-y-1.5">
           <div className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">
-            {(data.activeAgents?.length || 0) > 1 ? 'Active Agents' : 'Current Task'}
+            {(data.activeAgents?.length || 0) > 1 ? 'Активные агенты' : 'Текущая задача'}
           </div>
           {data.activeAgents && data.activeAgents.length > 0 ? (
             <div className="space-y-1.5 max-h-[160px] overflow-y-auto">
@@ -283,14 +283,14 @@ function AgentStatusPanel({ onTaskClick }: { onTaskClick?: (taskId: string) => v
 
       {/* Last updated */}
       <div className="text-[10px] text-muted-foreground/40 pt-1 border-t border-border/50">
-        Updated {data.lastUpdated ? formatTimeAgo(data.lastUpdated) : 'never'}
+        Updated {data.lastUpdated ? formatTimeAgo(data.lastUpdated) : 'никогда'}
         {data.isStale && data.status !== 'idle' && ' (stale)'}
       </div>
     </div>
   );
 }
 
-// ─── Recent Status Changes ───────────────────────────────────────────
+// ─── Последние изменения ───────────────────────────────────────────
 
 function RecentStatusChanges({
   onOpenActivityLog,
@@ -313,12 +313,12 @@ function RecentStatusChanges({
   });
 
   return (
-    <div className="rounded-lg border bg-card p-3 min-h-[220px]">
+    <div className="rounded-xl border border-[#EBEBEB] bg-white p-4 min-h-[220px] shadow-sm">
       <button
         onClick={onOpenActivityLog}
-        className="flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground mb-2 uppercase tracking-wider hover:text-foreground transition-colors group w-full text-left"
+        className="flex items-center gap-1.5 text-[10px] font-semibold text-[#9CA3AF] mb-3 uppercase tracking-widest hover:text-[#1A1A1A] transition-colors group w-full text-left"
       >
-        Recent Status Changes
+        Последние изменения
         <ExternalLink className="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 transition-opacity" />
       </button>
       <div className="space-y-1 max-h-[200px] overflow-y-auto">
@@ -348,17 +348,17 @@ function RecentStatusChanges({
                 <span className="font-medium">
                   {(() => {
                     const t = activity.type as string;
-                    if (t === 'agent_started') return 'Agent Started';
-                    if (t === 'agent_stopped') return 'Agent Stopped';
-                    if (t === 'agent_completed') return 'Agent Completed';
-                    if (t === 'agent_event') return 'Agent Event';
+                    if (t === 'agent_started') return 'Агент запущен';
+                    if (t === 'agent_stopped') return 'Агент остановлен';
+                    if (t === 'agent_completed') return 'Агент завершил';
+                    if (t === 'agent_event') return 'Событие агента';
                     if (t === 'status_changed')
                       return `→ ${String(activity.details?.status ?? '')}`;
-                    if (t === 'task_created') return 'Created';
-                    if (t === 'task_demoted') return 'Demoted';
-                    if (t === 'task_promoted') return 'Promoted';
-                    if (t === 'task_archived') return 'Archived';
-                    if (t === 'task_updated') return 'Updated';
+                    if (t === 'task_created') return 'Создано';
+                    if (t === 'task_demoted') return 'Понижено';
+                    if (t === 'task_promoted') return 'Повышено';
+                    if (t === 'task_archived') return 'Архивировано';
+                    if (t === 'task_updated') return 'Обновлено';
                     return t;
                   })()}
                 </span>
@@ -372,7 +372,7 @@ function RecentStatusChanges({
             </button>
           ))
         ) : (
-          <div className="text-[11px] text-muted-foreground/40 py-2">No recent changes</div>
+          <div className="text-[11px] text-muted-foreground/40 py-2">Нет последних изменений</div>
         )}
       </div>
     </div>
@@ -392,41 +392,41 @@ export function BoardSidebar({ onTaskClick }: BoardSidebarProps) {
   return (
     <div className="flex flex-col gap-4">
       {/* Task Counters */}
-      <div className="rounded-lg border bg-card p-3 min-h-[220px]">
-        <h3 className="text-[10px] font-medium text-muted-foreground mb-2 uppercase tracking-wider">
+      <div className="rounded-xl border border-[#EBEBEB] bg-white p-4 min-h-[220px] shadow-sm">
+        <h3 className="text-[10px] font-semibold text-[#9CA3AF] mb-3 uppercase tracking-widest">
           Tasks
         </h3>
         <div className="grid grid-cols-2 gap-2">
           <Counter
-            label="Backlog"
+            label="Бэклог"
             value={counts?.backlog || 0}
             icon={<Inbox className="h-3.5 w-3.5" />}
           />
           <Counter
-            label="To Do"
+            label="К выполнению"
             value={counts?.todo || 0}
             icon={<ListTodo className="h-3.5 w-3.5" />}
           />
           <Counter
-            label="In Progress"
+            label="В работе"
             value={counts?.['in-progress'] || 0}
             icon={<Play className="h-3.5 w-3.5" />}
             color="text-blue-500"
           />
           <Counter
-            label="Blocked"
+            label="Заблокировано"
             value={counts?.blocked || 0}
             icon={<Ban className="h-3.5 w-3.5" />}
             color="text-red-500"
           />
           <Counter
-            label="Done"
+            label="Готово"
             value={counts?.done || 0}
             icon={<CheckCircle className="h-3.5 w-3.5" />}
             color="text-green-500"
           />
           <Counter
-            label="Archived"
+            label="Архивировано"
             value={counts?.archived || 0}
             icon={<Archive className="h-3.5 w-3.5" />}
           />
@@ -434,27 +434,27 @@ export function BoardSidebar({ onTaskClick }: BoardSidebarProps) {
       </div>
 
       {/* Agent Status — fully expanded, always visible */}
-      <div className="rounded-lg border bg-card p-3">
+      <div className="rounded-xl border border-[#EBEBEB] bg-white p-4 shadow-sm">
         <AgentStatusPanel onTaskClick={onTaskClick} />
       </div>
 
-      {/* Multi-Agent Registry — all registered agents */}
-      <div className="rounded-lg border bg-card p-3">
-        <h3 className="text-[10px] font-medium text-muted-foreground mb-2 uppercase tracking-wider">
-          Agent Registry
+      {/* Multi-Реестр агентов — all registered agents */}
+      <div className="rounded-xl border border-[#EBEBEB] bg-white p-4 shadow-sm">
+        <h3 className="text-[10px] font-semibold text-[#9CA3AF] mb-3 uppercase tracking-widest">
+          Реестр агентов
         </h3>
         <MultiAgentPanel onTaskClick={onTaskClick} />
       </div>
 
-      {/* Recent Status Changes */}
+      {/* Последние изменения */}
       <RecentStatusChanges
         onOpenActivityLog={() => setView('activity')}
         onTaskClick={onTaskClick}
       />
 
-      <div className="rounded-lg border bg-card p-3">
-        <h3 className="mb-2 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-          Audit Trail
+      <div className="rounded-xl border border-[#EBEBEB] bg-white p-4 shadow-sm">
+        <h3 className="mb-3 text-[10px] font-semibold uppercase tracking-widest text-[#9CA3AF]">
+          Журнал аудита
         </h3>
         <Button
           variant="outline"
@@ -463,22 +463,22 @@ export function BoardSidebar({ onTaskClick }: BoardSidebarProps) {
         >
           <span className="flex items-center gap-2">
             <GitBranch className="h-4 w-4" />
-            Decision Explorer
+            Обозреватель решений
           </span>
           <ExternalLink className="h-4 w-4" />
         </Button>
       </div>
 
-      <div className="rounded-lg border bg-card p-3">
+      <div className="rounded-xl border border-[#EBEBEB] bg-white p-4 shadow-sm">
         <button
-          className="flex w-full items-center justify-between rounded-md border px-3 py-3 text-left transition-colors hover:bg-muted/40"
+          className="flex w-full items-center justify-between rounded-xl border border-[#EBEBEB] px-4 py-3 text-left transition-colors hover:bg-[#F4F4F6]"
           onClick={() => setView('policies')}
         >
           <div>
-            <div className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-              Policy Engine
+            <div className="text-[10px] font-semibold uppercase tracking-widest text-[#9CA3AF]">
+              Движок политик
             </div>
-            <div className="mt-1 text-sm font-medium">Manage guard policies</div>
+            <div className="mt-0.5 text-sm font-semibold text-[#1A1A1A]">Управление политиками защиты</div>
             <div className="text-xs text-muted-foreground">
               Review policy packs, approvals, rate limits, and action blocks.
             </div>

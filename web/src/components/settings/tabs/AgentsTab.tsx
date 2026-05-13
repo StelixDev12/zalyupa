@@ -107,7 +107,7 @@ export function AgentsTab() {
           <h3 className="text-sm font-medium">Installed Agents</h3>
           {!showAddForm && (
             <Button variant="outline" size="sm" onClick={() => setShowAddForm(true)}>
-              <Plus className="h-4 w-4 mr-1" /> Add Agent
+              <Plus className="h-4 w-4 mr-1" /> Add Агент
             </Button>
           )}
         </div>
@@ -121,7 +121,7 @@ export function AgentsTab() {
         )}
 
         {isLoading ? (
-          <div className="text-sm text-muted-foreground">Loading...</div>
+          <div className="text-sm text-muted-foreground">Загрузка...</div>
         ) : config?.agents.length === 0 ? (
           <div className="text-sm text-muted-foreground py-4 text-center border rounded-md border-dashed">
             No agents configured. Add one to get started.
@@ -359,7 +359,7 @@ function AgentItem({ agent, isDefault, onToggle, onEdit, onRemove }: AgentItemPr
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>Отмена</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={onRemove}
                   className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
@@ -576,7 +576,7 @@ function RoutingRulesSection({ agents }: RoutingRulesSectionProps) {
             <div className="divide-y">
               <div className="flex items-center justify-between py-2">
                 <div>
-                  <Label className="text-sm">Default Agent</Label>
+                  <Label className="text-sm">Default Агент</Label>
                   <p className="text-xs text-muted-foreground">Used when no rules match</p>
                 </div>
                 <Select value={config.defaultAgent} onValueChange={handleDefaultAgentChange}>
@@ -890,7 +890,7 @@ function RoutingRuleForm({ rule, agents, existingIds, onSubmit, onCancel }: Rout
         <div className="grid grid-cols-2 gap-3">
           <div className="grid gap-1.5">
             <Label>
-              Match Project <span className="text-xs text-muted-foreground">(optional)</span>
+              Match Проект <span className="text-xs text-muted-foreground">(optional)</span>
             </Label>
             <Input
               value={matchProject}
@@ -917,7 +917,7 @@ function RoutingRuleForm({ rule, agents, existingIds, onSubmit, onCancel }: Rout
         {/* Agent selection */}
         <div className="grid grid-cols-3 gap-3">
           <div className="grid gap-1.5">
-            <Label>Primary Agent</Label>
+            <Label>Primary Агент</Label>
             <Select value={agent} onValueChange={setAgent}>
               <SelectTrigger className="h-8">
                 <SelectValue />
@@ -944,7 +944,7 @@ function RoutingRuleForm({ rule, agents, existingIds, onSubmit, onCancel }: Rout
           </div>
           <div className="grid gap-1.5">
             <Label>
-              Fallback Agent <span className="text-xs text-muted-foreground">(optional)</span>
+              Fallback Агент <span className="text-xs text-muted-foreground">(optional)</span>
             </Label>
             <Select
               value={fallback || '__none__'}
@@ -970,7 +970,7 @@ function RoutingRuleForm({ rule, agents, existingIds, onSubmit, onCancel }: Rout
 
       <div className="flex justify-end gap-2">
         <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
-          <X className="h-3.5 w-3.5 mr-1" /> Cancel
+          <X className="h-3.5 w-3.5 mr-1" /> Отмена
         </Button>
         <Button type="submit" size="sm" disabled={!isValid}>
           <Check className="h-3.5 w-3.5 mr-1" /> {isEditing ? 'Save Rule' : 'Add Rule'}
@@ -1019,7 +1019,7 @@ function AgentForm({ agent, existingTypes, onSubmit, onCancel }: AgentFormProps)
     <form onSubmit={handleSubmit} className="space-y-3 border rounded-lg p-4 bg-muted/30">
       <div className="flex items-center gap-2 text-sm font-medium">
         <Bot className="h-4 w-4" />
-        {isEditing ? `Edit ${agent.name}` : 'Add Agent'}
+        {isEditing ? `Edit ${agent.name}` : 'Add Агент'}
       </div>
 
       <div className="grid gap-3">
@@ -1030,7 +1030,7 @@ function AgentForm({ agent, existingTypes, onSubmit, onCancel }: AgentFormProps)
               id="agent-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g., My Custom Agent"
+              placeholder="e.g., My Custom Агент"
             />
           </div>
           <div className="grid gap-1.5">
@@ -1080,10 +1080,10 @@ function AgentForm({ agent, existingTypes, onSubmit, onCancel }: AgentFormProps)
 
       <div className="flex justify-end gap-2">
         <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
-          <X className="h-3.5 w-3.5 mr-1" /> Cancel
+          <X className="h-3.5 w-3.5 mr-1" /> Отмена
         </Button>
         <Button type="submit" size="sm" disabled={!isValid}>
-          <Check className="h-3.5 w-3.5 mr-1" /> {isEditing ? 'Save' : 'Add Agent'}
+          <Check className="h-3.5 w-3.5 mr-1" /> {isEditing ? 'Сохранить' : 'Add Агент'}
         </Button>
       </div>
     </form>

@@ -1,5 +1,5 @@
 /**
- * DelegationTab — Approval Delegation (Vacation Mode) Settings
+ * DelegationTab — Approval Delegation (Vacation Mode) Настройки
  */
 
 import { useState } from 'react';
@@ -224,7 +224,7 @@ export function DelegationTab() {
 
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="delegate-agent">Delegate Agent</Label>
+            <Label htmlFor="delegate-agent">Delegate Агент</Label>
             <Select value={delegateAgent} onValueChange={setDelegateAgent}>
               <SelectTrigger id="delegate-agent">
                 <SelectValue />

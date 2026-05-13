@@ -116,7 +116,7 @@ export function useConditionalPolling({
  * @example
  * ```tsx
  * useQuery({
- *   queryKey: ['task', id],
+ *   queryKey: ['задача', id],
  *   queryFn: fetchTask,
  *   refetchInterval: getConditionalRefetchInterval(
  *     (data) => data?.running,

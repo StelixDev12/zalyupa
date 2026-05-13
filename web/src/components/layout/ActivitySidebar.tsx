@@ -50,14 +50,14 @@ const activityIcons: Record<string, string> = {
 };
 
 const activityLabels: Record<string, string> = {
-  task_created: 'Created',
-  task_updated: 'Updated',
+  task_created: 'Создано',
+  task_updated: 'Обновлено',
   status_changed: 'Status changed',
   agent_started: 'Agent started',
   agent_stopped: 'Agent stopped',
   agent_completed: 'Agent completed',
   agent_event: 'Agent event',
-  task_archived: 'Archived',
+  task_archived: 'Архивировано',
   task_deleted: 'Deleted',
   worktree_created: 'Worktree created',
   worktree_merged: 'Merged',
@@ -158,13 +158,13 @@ function DailySummaryCard() {
             <div className="text-sm font-bold text-muted-foreground">
               {formatDurationMs(summary.idleMs)}
             </div>
-            <div className="text-xs text-muted-foreground">Idle</div>
+            <div className="text-xs text-muted-foreground">Ожидание</div>
           </div>
         </div>
         <div className="flex items-center gap-1.5 ml-auto">
           <div className="text-right">
             <div className="text-sm font-bold">{activePercent}%</div>
-            <div className="text-xs text-muted-foreground">Utilization</div>
+            <div className="text-xs text-muted-foreground">Загрузка</div>
           </div>
         </div>
       </div>
@@ -289,7 +289,7 @@ export function ActivitySidebar({ open, onOpenChange }: ActivitySidebarProps) {
 
         <Tabs value={tab} onValueChange={setTab} className="flex flex-col h-[calc(100vh-200px)]">
           <TabsList className="mx-4 mt-2 grid w-[calc(100%-32px)] grid-cols-2">
-            <TabsTrigger value="tasks">Task Activity</TabsTrigger>
+            <TabsTrigger value="tasks">Task Активность</TabsTrigger>
             <TabsTrigger value="status">Status History</TabsTrigger>
           </TabsList>
 

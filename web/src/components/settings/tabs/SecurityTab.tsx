@@ -26,11 +26,11 @@ function getPasswordStrength(password: string): { score: number; label: string; 
   if (/\d/.test(password)) score++;
   if (/[^a-zA-Z0-9]/.test(password)) score++;
 
-  if (score <= 1) return { score, label: 'Weak', color: 'bg-red-500' };
-  if (score <= 2) return { score, label: 'Fair', color: 'bg-orange-500' };
-  if (score <= 3) return { score, label: 'Good', color: 'bg-yellow-500' };
-  if (score <= 4) return { score, label: 'Strong', color: 'bg-green-500' };
-  return { score, label: 'Very Strong', color: 'bg-emerald-500' };
+  if (score <= 1) return { score, label: 'Слабый', color: 'bg-red-500' };
+  if (score <= 2) return { score, label: 'Средний', color: 'bg-orange-500' };
+  if (score <= 3) return { score, label: 'Хороший', color: 'bg-yellow-500' };
+  if (score <= 4) return { score, label: 'Надёжный', color: 'bg-green-500' };
+  return { score, label: 'Очень надёжный', color: 'bg-emerald-500' };
 }
 
 export function SecurityTab() {
@@ -79,7 +79,7 @@ export function SecurityTab() {
   return (
     <div className="space-y-8">
       <div>
-        <h3 className="text-lg font-semibold mb-1">Security</h3>
+        <h3 className="text-lg font-semibold mb-1">Безопасность</h3>
         <p className="text-sm text-muted-foreground">Manage your password and security settings.</p>
       </div>
 
@@ -87,12 +87,12 @@ export function SecurityTab() {
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <Key className="h-5 w-5 text-muted-foreground" />
-          <h4 className="font-medium">Change Password</h4>
+          <h4 className="font-medium">Change Пароль</h4>
         </div>
 
         <div className="space-y-4 max-w-md">
           <div className="space-y-2">
-            <Label htmlFor="current-password">Current Password</Label>
+            <Label htmlFor="current-password">Current Пароль</Label>
             <div className="relative">
               <Input
                 id="current-password"
@@ -113,13 +113,13 @@ export function SecurityTab() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="new-password">New Password</Label>
+            <Label htmlFor="new-password">Новый пароль</Label>
             <Input
               id="new-password"
               type={showPasswords ? 'text' : 'password'}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              placeholder="Enter new password (8+ characters)"
+              placeholder="Новый пароль (от 8 символов)"
             />
             {newPassword && (
               <div className="space-y-1">
@@ -141,16 +141,16 @@ export function SecurityTab() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="confirm-new-password">Confirm New Password</Label>
+            <Label htmlFor="confirm-new-password">Подтвердите новый пароль</Label>
             <Input
               id="confirm-new-password"
               type={showPasswords ? 'text' : 'password'}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder="Confirm new password"
+              placeholder="Подтвердите новый пароль"
             />
             {confirmPassword && !passwordsMatch && (
-              <p className="text-xs text-destructive">Passwords do not match</p>
+              <p className="text-xs text-destructive">Пароли не совпадают</p>
             )}
           </div>
 
@@ -167,7 +167,7 @@ export function SecurityTab() {
                 Password Changed
               </>
             ) : (
-              'Change Password'
+              'Change Пароль'
             )}
           </Button>
         </div>
@@ -182,7 +182,7 @@ export function SecurityTab() {
 
         <div className="p-4 border border-destructive/20 rounded-lg bg-destructive/5 space-y-3">
           <div>
-            <p className="font-medium text-sm">Reset Security Settings</p>
+            <p className="font-medium text-sm">Reset Security Настройки</p>
             <p className="text-xs text-muted-foreground mt-1">
               This will clear your password and recovery key. You'll need to set up a new password.
               Use the CLI command instead:{' '}
@@ -193,7 +193,7 @@ export function SecurityTab() {
           <AlertDialog>
             <AlertDialogTrigger asChild>
               <Button variant="destructive" size="sm">
-                Reset All Security
+                Reset All Безопасность
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
@@ -205,7 +205,7 @@ export function SecurityTab() {
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>Отмена</AlertDialogCancel>
                 <AlertDialogAction
                   className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                   onClick={async () => {

@@ -32,7 +32,7 @@ export function SectionHeader({ title, onReset }: { title: string; onReset?: () 
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>Отмена</AlertDialogCancel>
               <AlertDialogAction onClick={onReset}>Reset</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

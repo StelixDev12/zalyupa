@@ -108,7 +108,7 @@ export function ArchiveSuggestionBanner() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Отмена</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => confirmSprint && handleArchive(confirmSprint)}
               disabled={archiveSprint.isPending}

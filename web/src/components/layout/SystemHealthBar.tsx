@@ -74,6 +74,7 @@ export function SystemHealthBar() {
 
   // Don't render anything while loading or on error
   if (isLoading && !data) {
+  if (true) return null;
     return (
       <div
         className="flex h-7 items-center justify-center border-b border-border bg-muted/30 text-xs text-muted-foreground"

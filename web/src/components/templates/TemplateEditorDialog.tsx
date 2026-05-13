@@ -118,7 +118,7 @@ export function TemplateEditorDialog({ template, open, onOpenChange }: TemplateE
       onOpenChange(false);
     } catch (err) {
       toast({
-        title: 'Error',
+        title: 'Ошибка',
         description: err instanceof Error ? err.message : 'Failed to save template',
         variant: 'destructive',
       });
@@ -156,7 +156,7 @@ export function TemplateEditorDialog({ template, open, onOpenChange }: TemplateE
                 </div>
 
                 <div className="grid gap-2">
-                  <Label htmlFor="description">Description</Label>
+                  <Label htmlFor="description">Описание</Label>
                   <Textarea
                     id="description"
                     value={description}
@@ -211,7 +211,7 @@ export function TemplateEditorDialog({ template, open, onOpenChange }: TemplateE
                   </div>
 
                   <div className="grid gap-2">
-                    <Label htmlFor="priority">Default Priority</Label>
+                    <Label htmlFor="priority">Default Приоритет</Label>
                     <Select
                       value={priority}
                       onValueChange={(v) => setPriority(v as TaskPriority | '')}
@@ -231,7 +231,7 @@ export function TemplateEditorDialog({ template, open, onOpenChange }: TemplateE
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="grid gap-2">
-                    <Label htmlFor="project">Default Project</Label>
+                    <Label htmlFor="project">Default Проект</Label>
                     <Input
                       id="project"
                       value={project}
@@ -241,7 +241,7 @@ export function TemplateEditorDialog({ template, open, onOpenChange }: TemplateE
                   </div>
 
                   <div className="grid gap-2">
-                    <Label htmlFor="agent">Default Agent</Label>
+                    <Label htmlFor="agent">Default Агент</Label>
                     <Select value={agent} onValueChange={(v) => setAgent(v as AgentType | '')}>
                       <SelectTrigger id="agent">
                         <SelectValue placeholder="None" />
@@ -274,7 +274,7 @@ export function TemplateEditorDialog({ template, open, onOpenChange }: TemplateE
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Cancel
+              Отмена
             </Button>
             <Button type="submit" disabled={isLoading}>
               {isLoading && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}

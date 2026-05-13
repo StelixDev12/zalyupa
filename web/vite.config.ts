@@ -22,6 +22,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      '@veritas-kanban/shared': path.resolve(__dirname, '../shared/src'),
     },
   },
   test: {

@@ -123,7 +123,7 @@ export function GeneralTab() {
         </div>
         {showAddForm && <AddRepoForm onClose={() => setShowAddForm(false)} />}
         {isLoading ? (
-          <div className="text-sm text-muted-foreground">Loading...</div>
+          <div className="text-sm text-muted-foreground">Загрузка...</div>
         ) : config?.repos.length === 0 ? (
           <div className="text-sm text-muted-foreground py-4 text-center border rounded-md border-dashed">
             No repositories configured.
@@ -139,9 +139,9 @@ export function GeneralTab() {
 
       {/* Default Agent */}
       <div className="space-y-3">
-        <h3 className="text-sm font-medium">Default Agent</h3>
+        <h3 className="text-sm font-medium">Default Агент</h3>
         {isLoading ? (
-          <div className="text-sm text-muted-foreground">Loading...</div>
+          <div className="text-sm text-muted-foreground">Загрузка...</div>
         ) : (
           <div className="space-y-2">
             {config?.agents
@@ -287,7 +287,7 @@ function AddRepoForm({ onClose }: { onClose: () => void }) {
       </div>
       <div className="flex justify-end gap-2">
         <Button type="button" variant="outline" onClick={onClose}>
-          Cancel
+          Отмена
         </Button>
         <Button type="submit" disabled={!name || !path || !pathValid || addRepo.isPending}>
           {addRepo.isPending ? 'Adding...' : 'Add Repository'}
@@ -324,7 +324,7 @@ function RepoItem({ repo }: { repo: RepoConfig }) {
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>Отмена</AlertDialogCancel>
               <AlertDialogAction
                 onClick={() => removeRepo.mutate(repo.name)}
                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"

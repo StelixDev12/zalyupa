@@ -35,7 +35,7 @@ export function useAddDeliverable() {
       return await api.tasks.addDeliverable(taskId, body);
     },
     onSuccess: (updatedTask) => {
-      queryClient.setQueryData(['task', updatedTask.id], updatedTask);
+      queryClient.setQueryData(['задача', updatedTask.id], updatedTask);
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
     },
   });
@@ -49,7 +49,7 @@ export function useUpdateDeliverable() {
       return await api.tasks.updateDeliverable(taskId, deliverableId, body);
     },
     onSuccess: (updatedTask) => {
-      queryClient.setQueryData(['task', updatedTask.id], updatedTask);
+      queryClient.setQueryData(['задача', updatedTask.id], updatedTask);
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
     },
   });
@@ -63,7 +63,7 @@ export function useDeleteDeliverable() {
       return await api.tasks.deleteDeliverable(taskId, deliverableId);
     },
     onSuccess: (updatedTask) => {
-      queryClient.setQueryData(['task', updatedTask.id], updatedTask);
+      queryClient.setQueryData(['задача', updatedTask.id], updatedTask);
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
     },
   });

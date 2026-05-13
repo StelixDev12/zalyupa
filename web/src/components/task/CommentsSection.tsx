@@ -29,7 +29,7 @@ function formatRelativeTime(timestamp: string): string {
   const date = new Date(timestamp);
   const seconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
-  if (seconds < 60) return 'just now';
+  if (seconds < 60) return 'только что';
   if (seconds < 3600)
     return `${Math.floor(seconds / 60)} minute${Math.floor(seconds / 60) === 1 ? '' : 's'} ago`;
   if (seconds < 86400)
@@ -160,11 +160,11 @@ function CommentItem({
                   disabled={!editText.trim() || editComment.isPending}
                 >
                   <Check className="h-3 w-3 mr-1" />
-                  Save
+                  Сохранить
                 </Button>
                 <Button variant="ghost" size="sm" className="h-7" onClick={handleCancelEdit}>
                   <X className="h-3 w-3 mr-1" />
-                  Cancel
+                  Отмена
                 </Button>
               </div>
             </div>
@@ -190,12 +190,12 @@ function CommentItem({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Отмена</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Delete
+              Удалить
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

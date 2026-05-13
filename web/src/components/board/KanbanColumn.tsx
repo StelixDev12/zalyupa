@@ -20,12 +20,12 @@ interface KanbanColumnProps {
   isDragActive?: boolean;
 }
 
-const columnColors: Record<TaskStatus, string> = {
-  todo: 'border-t-slate-500',
-  'in-progress': 'border-t-blue-500',
-  blocked: 'border-t-red-500',
-  done: 'border-t-green-500',
-  cancelled: 'border-t-gray-400',
+const columnUnderlineColors: Record<TaskStatus, string> = {
+  todo: 'bg-[#E8333A]',
+  'in-progress': 'bg-[#7B5EA7]',
+  blocked: 'bg-[#E8333A]',
+  done: 'bg-[#5B8AF0]',
+  cancelled: 'bg-[#9CA3AF]',
 };
 
 export function KanbanColumn({
@@ -42,16 +42,13 @@ export function KanbanColumn({
   const { isSelecting, selectedIds, toggleGroup } = useBulkActions();
   const showDoneMetrics = featureSettings.board.showDoneMetrics;
 
-  // Get task IDs for done column to fetch bulk metrics
   const doneTaskIds = useMemo(() => {
     if (id !== 'done' || !showDoneMetrics) return [];
     return tasks.map((t) => t.id);
   }, [id, tasks, showDoneMetrics]);
 
-  // Fetch bulk metrics only for done column
   const { data: metricsMap } = useBulkTaskMetrics(doneTaskIds, id === 'done' && showDoneMetrics);
 
-  // Column selection state
   const columnTaskIds = useMemo(() => tasks.map((t) => t.id), [tasks]);
   const allColumnSelected =
     columnTaskIds.length > 0 && columnTaskIds.every((tid) => selectedIds.has(tid));
@@ -65,48 +62,58 @@ export function KanbanColumn({
       aria-labelledby={`column-heading-${id}`}
       aria-roledescription="kanban column"
       className={cn(
-        'flex flex-col rounded-lg bg-muted/50 border-t-2 transition-all',
-        columnColors[id],
-        isOver && 'ring-2 ring-primary/50 bg-muted/70'
+        'flex flex-col bg-transparent transition-all',
+        isOver && 'ring-2 ring-[#E8333A]/20 rounded-2xl'
       )}
     >
-      <div className="flex items-center justify-between px-3 py-2">
-        <div className="flex items-center gap-2">
-          {isSelecting && tasks.length > 0 && (
-            <input
-              type="checkbox"
-              checked={allColumnSelected}
-              ref={(el) => {
-                if (el) el.indeterminate = someColumnSelected;
-              }}
-              onChange={() => toggleGroup(columnTaskIds)}
-              className="h-3.5 w-3.5 rounded border-muted-foreground/50 cursor-pointer accent-primary"
-              aria-label={`Select all ${title} tasks`}
-            />
-          )}
-          <h2 id={`column-heading-${id}`} className="text-sm font-medium text-muted-foreground">
-            {title}
-          </h2>
+      {/* Заголовок колонки */}
+      <div className="mb-3">
+        <div className="flex items-center justify-between mb-2 px-1">
+          <div className="flex items-center gap-2">
+            {isSelecting && tasks.length > 0 && (
+              <input
+                type="checkbox"
+                checked={allColumnSelected}
+                ref={(el) => {
+                  if (el) el.indeterminate = someColumnSelected;
+                }}
+                onChange={() => toggleGroup(columnTaskIds)}
+                className="h-3.5 w-3.5 rounded border-muted-foreground/50 cursor-pointer accent-[#E8333A]"
+                aria-label={`Выбрать все задачи ${title}`}
+              />
+            )}
+            <div className="flex items-center gap-2">
+              <div className={cn('w-2 h-2 rounded-full', columnUnderlineColors[id])} />
+              <h2
+                id={`column-heading-${id}`}
+                className="text-sm font-semibold text-[#1A1A1A]"
+              >
+                {title}
+              </h2>
+            </div>
+          </div>
+          <span
+            className="text-xs text-[#9CA3AF] bg-white border border-[#EBEBEB] px-2 py-0.5 rounded-full font-medium"
+            aria-live="polite"
+            aria-label={`${tasks.length} ${tasks.length === 1 ? 'задача' : 'tasks'}`}
+          >
+            {tasks.length}
+          </span>
         </div>
-        <span
-          className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full"
-          aria-live="polite"
-          aria-label={`${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'}`}
-        >
-          {tasks.length}
-        </span>
+        {/* Цветная линия под заголовком */}
+        <div className={cn('h-[3px] w-full rounded-full', columnUnderlineColors[id])} />
       </div>
 
       <SortableContext items={tasks.map((t) => t.id)} strategy={verticalListSortingStrategy}>
-        <div className="flex-1 p-2 space-y-2 min-h-[calc(100vh-200px)] overflow-y-auto">
+        <div className="flex-1 space-y-3 min-h-[calc(100vh-220px)] overflow-y-auto">
           {tasks.length === 0 ? (
             <div
               className={cn(
-                'flex items-center justify-center h-24 text-sm text-muted-foreground rounded-md border-2 border-dashed',
-                isOver && 'border-primary/50 bg-primary/5'
+                'flex items-center justify-center h-24 text-sm text-[#9CA3AF] rounded-2xl border-2 border-dashed border-[#EBEBEB]',
+                isOver && 'border-[#E8333A]/40 bg-[#E8333A]/5'
               )}
             >
-              {isOver ? 'Drop here' : 'No tasks'}
+              {isOver ? 'Перетащите сюда' : 'Нет задач'}
             </div>
           ) : (
             tasks.map((task) => {

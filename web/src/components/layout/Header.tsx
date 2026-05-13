@@ -18,12 +18,9 @@ import {
 import { Button } from '@/components/ui/button';
 import { CreateTaskDialog } from '@/components/task/CreateTaskDialog';
 import { SettingsDialog } from '@/components/settings/SettingsDialog';
-// ActivitySidebar removed — merged into ActivityFeed (GH-66)
-// ArchiveSidebar removed — replaced with full-page ArchivePage
 import { ChatPanel } from '@/components/chat/ChatPanel';
 import { SquadChatPanel } from '@/components/chat/SquadChatPanel';
 import { SearchDialog } from '@/components/search';
-import { UserMenu } from './UserMenu';
 import { WebSocketIndicator } from '@/components/shared/WebSocketIndicator';
 import { useState, useCallback } from 'react';
 import { useKeyboard } from '@/hooks/useKeyboard';
@@ -37,8 +34,6 @@ export function Header() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsTab, setSettingsTab] = useState<string | undefined>();
   const [searchOpen, setSearchOpen] = useState(false);
-  // activityOpen removed — sidebar merged into feed (GH-66)
-  // archiveOpen removed — archive is now a full page view
   const [chatOpen, setChatOpen] = useState(false);
   const [squadChatOpen, setSquadChatOpen] = useState(false);
   const { setOpenCreateDialog, setOpenChatPanel } = useKeyboard();
@@ -51,185 +46,101 @@ export function Header() {
     setSettingsOpen(true);
   }, []);
 
-  // Register the create dialog and chat panel openers with keyboard context (refs, no useEffect needed)
   setOpenCreateDialog(() => setCreateOpen(true));
   setOpenChatPanel(() => setChatOpen(true));
 
-  return (
-    <header className="sticky top-0 z-50 border-b border-border bg-card" role="banner">
-      <nav aria-label="Main navigation" className="container mx-auto px-4">
-        <div className="flex h-14 items-center justify-between">
-          <div className="flex items-center gap-4">
-            <button
-              className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer"
-              onClick={() => window.location.reload()}
-              aria-label="Refresh page"
-              title="Refresh page"
-            >
-              <span className="text-xl" aria-hidden="true">
-                ⚖️
-              </span>
-              <h1 className="text-lg font-semibold">Veritas Kanban</h1>
-            </button>
-            <div className="h-4 w-px bg-border" aria-hidden="true" />
-            <WebSocketIndicator />
-          </div>
+  const navItem = (
+    label: string,
+    icon: React.ReactNode,
+    active: boolean,
+    onClick: () => void
+  ) => (
+    <button
+      onClick={onClick}
+      className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+        active
+          ? 'bg-[#F4F4F6] text-[#1A1A1A]'
+          : 'text-[#6B7280] hover:bg-[#F4F4F6] hover:text-[#1A1A1A]'
+      }`}
+    >
+      <span className="w-5 h-5 rounded-md bg-[#F4F4F6] border border-[#EBEBEB] flex items-center justify-center flex-shrink-0">
+        {icon}
+      </span>
+      {label}
+    </button>
+  );
 
-          <div className="flex items-center gap-2" role="toolbar" aria-label="Board actions">
-            <Button variant="default" size="sm" onClick={() => setCreateOpen(true)}>
-              <Plus className="h-4 w-4 mr-1" aria-hidden="true" />
-              New Task
-            </Button>
-            <Button
-              variant={view === 'activity' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView(view === 'activity' ? 'board' : 'activity')}
-              aria-label="Activity"
-              title="Activity"
-            >
-              <ListOrdered className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant={view === 'backlog' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView(view === 'backlog' ? 'board' : 'backlog')}
-              aria-label="Backlog"
-              title="Backlog"
-              className="relative"
-            >
-              <Inbox className="h-4 w-4" aria-hidden="true" />
-              {backlogCount > 0 && (
-                <Badge
-                  variant="secondary"
-                  className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-[10px]"
-                >
-                  {backlogCount > 99 ? '99+' : backlogCount}
-                </Badge>
-              )}
-            </Button>
-            <Button
-              variant={view === 'archive' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView(view === 'archive' ? 'board' : 'archive')}
-              aria-label="Archive"
-              title="Archive"
-            >
-              <Archive className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant={view === 'templates' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView(view === 'templates' ? 'board' : 'templates')}
-              aria-label="Templates"
-              title="Templates"
-            >
-              <FileText className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant={view === 'workflows' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView(view === 'workflows' ? 'board' : 'workflows')}
-              aria-label="Workflows"
-              title="Workflows"
-            >
-              <Workflow className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant={view === 'drift' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView(view === 'drift' ? 'board' : 'drift')}
-              aria-label="Drift Monitor"
-              title="Drift Monitor"
-            >
-              <Activity className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant={view === 'decisions' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView(view === 'decisions' ? 'board' : 'decisions')}
-              aria-label="Decisions"
-              title="Decision Audit Trail"
-            >
-              <GitBranch className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant={view === 'scoring' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView(view === 'scoring' ? 'board' : 'scoring')}
-              aria-label="Scoring"
-              title="Scoring"
-            >
-              <Scale className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant={view === 'policies' ? 'secondary' : 'ghost'}
-              size="icon"
-              onClick={() => setView(view === 'policies' ? 'board' : 'policies')}
-              aria-label="Policies"
-              title="Policies"
-            >
-              <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setSearchOpen(true)}
-              aria-label="Search"
-              title="Search"
-            >
-              <Search className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setSquadChatOpen(true)}
-              aria-label="Squad Chat"
-              title="Squad Chat — Agent communication"
-            >
-              <Users className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setSettingsOpen(true)}
-              aria-label="Settings"
-              title="Settings"
-            >
-              <Settings className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label="Toggle theme"
-              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              {theme === 'light' ? (
-                <Moon className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Sun className="h-4 w-4" aria-hidden="true" />
-              )}
-            </Button>
-            <UserMenu onOpenSecuritySettings={openSecuritySettings} />
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() =>
-                window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true }))
-              }
-              aria-label="Command palette"
-              title="Command palette (⌘K)"
-              className="gap-1.5 text-muted-foreground"
-            >
-              <Search className="h-4 w-4" aria-hidden="true" />
-              <kbd className="hidden sm:inline-flex h-5 items-center gap-0.5 rounded border bg-muted px-1.5 font-mono text-[10px]">
-                ⌘K
-              </kbd>
-            </Button>
+  return (
+    <header
+      className="sticky top-0 left-0 h-screen w-[200px] flex-shrink-0 bg-white border-r border-[#EBEBEB] flex flex-col z-50"
+      role="banner"
+    >
+      {/* Пользователь */}
+      <div className="p-4 border-b border-[#EBEBEB]">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-[#E8333A] flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+            И
+          </div>
+          <div className="min-w-0">
+            <div className="text-sm font-semibold text-[#1A1A1A] truncate">Иван Иванов</div>
+            <div className="text-xs text-[#9CA3AF] truncate">ivan@mail.com</div>
           </div>
         </div>
+      </div>
+
+      {/* Мотивация */}
+      <div className="mx-3 mt-3 p-3 rounded-xl bg-[#F4F4F6] flex items-center gap-2 cursor-pointer hover:bg-[#EBEBEB] transition-colors">
+        <span className="text-sm">⭐</span>
+        <span className="text-xs font-medium text-[#1A1A1A] leading-tight">Мотивация от лидера</span>
+      </div>
+
+      {/* Основное */}
+      <div className="px-4 mt-5 mb-1">
+        <span className="text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-widest">Основное</span>
+      </div>
+      <nav aria-label="Основная навигация" className="px-2 space-y-0.5">
+        {navItem('Главная', <span className="text-[10px]">⊞</span>, view === 'board', () => setView('board'))}
+        {navItem(
+          theme === 'light' ? 'Светлая тема' : 'Тёмная тема',
+          theme === 'light' ? <Sun className="h-3 w-3" /> : <Moon className="h-3 w-3" />,
+          false,
+          () => setTheme(theme === 'dark' ? 'light' : 'dark')
+        )}
+        {navItem('Сообщения', <Users className="h-3 w-3" />, false, () => setSquadChatOpen(true))}
+        {navItem('Настройки', <Settings className="h-3 w-3" />, false, () => setSettingsOpen(true))}
       </nav>
 
+      {/* Дополнительно */}
+      <div className="px-4 mt-5 mb-1">
+        <span className="text-[10px] font-semibold text-[#9CA3AF] uppercase tracking-widest">Дополнительно</span>
+      </div>
+      <div className="px-2 space-y-0.5">
+        {navItem('Язык', <span className="text-[10px]">🌐</span>, false, () => {})}
+        {navItem('Справка', <span className="text-[10px]">?</span>, view === 'backlog', () => setView(view === 'backlog' ? 'board' : 'backlog'))}
+        {navItem('Помощь', <span className="text-[10px]">○</span>, view === 'archive', () => setView(view === 'archive' ? 'board' : 'archive'))}
+      </div>
+
+      {/* Скрытые кнопки для сохранения функционала */}
+      <div >
+        <Button className='add_task_btn_kajsfdvhashg23874' onClick={() => setCreateOpen(true)}>
+         <div>Создать задачу<span>+</span></div> 
+        </Button>
+
+        <WebSocketIndicator />
+      </div>
+
+      {/* Spacer */}
+      <div className="flex-1" />
+
+      {/* Низ */}
+      <div className="p-4 border-t border-[#EBEBEB] flex items-center gap-2">
+        <div className="w-7 h-7 rounded-full bg-[#1A1A1A] flex items-center justify-center flex-shrink-0">
+          <span className="text-white text-[10px] font-bold">МП</span>
+        </div>
+        <span className="text-xs font-semibold text-[#1A1A1A]">Московский Политех</span>
+      </div>
+
+      {/* Диалоги */}
       <CreateTaskDialog open={createOpen} onOpenChange={setCreateOpen} />
       <SettingsDialog
         open={settingsOpen}

@@ -251,7 +251,7 @@ export function ManageTab() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-medium">Task Templates</h3>
+            <h3 className="text-sm font-medium">Task Шаблоны</h3>
             <Button
               variant="ghost"
               size="sm"
@@ -318,7 +318,7 @@ export function ManageTab() {
         {showAddTemplateForm && <AddTemplateForm onClose={() => setShowAddTemplateForm(false)} />}
 
         {templatesLoading ? (
-          <div className="text-sm text-muted-foreground">Loading...</div>
+          <div className="text-sm text-muted-foreground">Загрузка...</div>
         ) : !templates || templates.length === 0 ? (
           <div className="text-sm text-muted-foreground py-4 text-center border rounded-md border-dashed">
             No templates created.

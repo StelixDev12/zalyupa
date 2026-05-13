@@ -180,10 +180,10 @@ export function SquadChatPanel({ open, onOpenChange }: SquadChatPanelProps) {
           <Filter className="h-4 w-4 text-muted-foreground" />
           <Select value={agentFilter} onValueChange={setAgentFilter}>
             <SelectTrigger className="h-8 text-xs w-[150px]">
-              <SelectValue placeholder="Filter by agent" />
+              <SelectValue placeholder="Фильтр по агенту" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All Agents</SelectItem>
+              <SelectItem value="all">Все агенты</SelectItem>
               {uniqueAgents.map((agent) => (
                 <SelectItem key={agent} value={agent}>
                   {agent}

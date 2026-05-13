@@ -173,7 +173,7 @@ export function ChatPanel({ open, onOpenChange, taskId }: ChatPanelProps) {
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>Отмена</AlertDialogCancel>
                 <AlertDialogAction
                   onClick={() => {
                     if (currentSessionId) {

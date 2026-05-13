@@ -158,7 +158,7 @@ export function useUpdateTask() {
         // Map gate codes to user-friendly titles and actionable guidance
         const gateInfo: Record<string, { title: string; guidance: string }> = {
           REVIEW_GATE: {
-            title: '🔒 Review Gate Blocked',
+            title: '🔒 Review Gate Заблокировано',
             guidance: 'Add all four review scores (10/10/10/10) before completing this task.',
           },
           CLOSING_COMMENTS_REQUIRED: {

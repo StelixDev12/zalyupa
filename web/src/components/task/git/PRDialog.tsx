@@ -65,7 +65,7 @@ export function PRDialog({ task, open, onOpenChange }: PRDialogProps) {
             />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="pr-body">Description</Label>
+            <Label htmlFor="pr-body">Описание</Label>
             <Textarea
               id="pr-body"
               value={prBody}
@@ -90,7 +90,7 @@ export function PRDialog({ task, open, onOpenChange }: PRDialogProps) {
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            Отмена
           </Button>
           <Button onClick={handleCreatePR} disabled={createPR.isPending || !prTitle}>
             {createPR.isPending ? (

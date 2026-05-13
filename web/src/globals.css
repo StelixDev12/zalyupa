@@ -167,3 +167,34 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
+
+
+
+.add_task_btn_kajsfdvhashg23874{
+  margin: 20px;
+  line-height: normal !important;
+  padding-bottom: 3px;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+.add_task_btn_kajsfdvhashg23874:hover{
+  transition: 0.2s;
+  opacity: 0.7;
+}
+
+.add_task_btn_kajsfdvhashg23874 > div:first-child{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.add_task_btn_kajsfdvhashg23874  span{
+  font-size: 20px;
+  display: block;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

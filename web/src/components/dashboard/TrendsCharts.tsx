@@ -97,7 +97,7 @@ function TaskActivityChart({
           <Legend wrapperStyle={{ fontSize: 11 }} iconType="circle" />
           <Area
             type="monotone"
-            dataKey="Created"
+            dataKey="Создано"
             stackId="1"
             stroke={COLORS.success}
             fill={COLORS.success}
@@ -113,7 +113,7 @@ function TaskActivityChart({
           />
           <Area
             type="monotone"
-            dataKey="Archived"
+            dataKey="Архивировано"
             stackId="1"
             stroke={COLORS.duration}
             fill={COLORS.duration}

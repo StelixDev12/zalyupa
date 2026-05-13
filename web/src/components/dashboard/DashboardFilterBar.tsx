@@ -89,10 +89,10 @@ export function DashboardFilterBar({
           onValueChange={(v) => onProjectChange(v === 'all' ? undefined : v)}
         >
           <SelectTrigger className="w-[160px] h-8 text-xs">
-            <SelectValue placeholder="All Projects" />
+            <SelectValue placeholder="Все проекты" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Projects</SelectItem>
+            <SelectItem value="all">Все проекты</SelectItem>
             {projects.map((p) => (
               <SelectItem key={p.id} value={p.id}>
                 {p.label}

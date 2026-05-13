@@ -38,7 +38,7 @@ export function useCreatePR() {
     onSuccess: (_data, variables) => {
       // Invalidate the task to refresh its PR info
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
-      queryClient.invalidateQueries({ queryKey: ['task', variables.taskId] });
+      queryClient.invalidateQueries({ queryKey: ['задача', variables.taskId] });
     },
   });
 }
@@ -62,7 +62,7 @@ export function useDelegateCodexCloud() {
     mutationFn: (input) => api.github.delegateCodexCloud(input),
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['tasks'] });
-      queryClient.invalidateQueries({ queryKey: ['task', variables.taskId] });
+      queryClient.invalidateQueries({ queryKey: ['задача', variables.taskId] });
     },
   });
 }

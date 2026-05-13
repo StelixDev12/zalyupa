@@ -5,7 +5,7 @@
 export const TEMPLATE_CATEGORIES = {
   bug: { label: 'Bug', icon: '🐛' },
   feature: { label: 'Feature', icon: '✨' },
-  sprint: { label: 'Sprint', icon: '🔄' },
+  sprint: { label: 'Спринт', icon: '🔄' },
   content: { label: 'Content', icon: '📝' },
   research: { label: 'Research', icon: '🔬' },
   automation: { label: 'Automation', icon: '⚙️' },

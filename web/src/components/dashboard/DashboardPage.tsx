@@ -285,7 +285,7 @@ export function DashboardPage() {
         </span>
       </div>
       <div className="flex items-center justify-between text-sm">
-        <span className="text-muted-foreground">Active Time</span>
+        <span className="text-muted-foreground">Активное время</span>
         <span className="font-semibold">{formatDuration(utilization.totalActiveMs)}</span>
       </div>
       <div className="border-t pt-2 space-y-1.5 overflow-y-auto">
@@ -338,7 +338,7 @@ export function DashboardPage() {
       id: 'status-timeline',
       visible: widgets.showStatusTimeline,
       content: (
-        <WidgetWrapper title="Agent Activity">
+        <WidgetWrapper title="Agent Активность">
           <StatusTimeline />
         </WidgetWrapper>
       ),
@@ -356,7 +356,7 @@ export function DashboardPage() {
       id: 'agent-utilization',
       visible: widgets.showAgentUtilization,
       content: (
-        <WidgetWrapper title="Agent Utilization">
+        <WidgetWrapper title="Agent Загрузка">
           {agentUtilizationContent}
         </WidgetWrapper>
       ),
@@ -401,7 +401,7 @@ export function DashboardPage() {
       id: 'hourly-activity',
       visible: widgets.showHourlyActivity,
       content: (
-        <WidgetWrapper title="Hourly Activity">
+        <WidgetWrapper title="Hourly Активность">
           <HourlyActivityChart period={period} />
         </WidgetWrapper>
       ),

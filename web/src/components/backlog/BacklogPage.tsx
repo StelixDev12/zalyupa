@@ -153,7 +153,7 @@ export function BacklogPage({ onBack }: BacklogPageProps) {
             <ArrowLeft className="h-4 w-4 mr-2" />
             Back to Board
           </Button>
-          <h1 className="text-2xl font-bold">Backlog</h1>
+          <h1 className="text-2xl font-bold">Бэклог</h1>
           <Badge variant="secondary">{filteredTasks.length} tasks</Badge>
         </div>
 
@@ -174,7 +174,7 @@ export function BacklogPage({ onBack }: BacklogPageProps) {
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
-            placeholder="Search tasks..."
+            placeholder="Поиск задач..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="pl-10"
@@ -183,10 +183,10 @@ export function BacklogPage({ onBack }: BacklogPageProps) {
 
         <Select value={projectFilter} onValueChange={setProjectFilter}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="All Projects" />
+            <SelectValue placeholder="Все проекты" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Projects</SelectItem>
+            <SelectItem value="all">Все проекты</SelectItem>
             {projects.map((project) => (
               <SelectItem key={project.id} value={project.id}>
                 {project.label}
@@ -197,10 +197,10 @@ export function BacklogPage({ onBack }: BacklogPageProps) {
 
         <Select value={typeFilter} onValueChange={setTypeFilter}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="All Types" />
+            <SelectValue placeholder="Все типы" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Types</SelectItem>
+            <SelectItem value="all">Все типы</SelectItem>
             {taskTypes.map((type) => (
               <SelectItem key={type.id} value={type.id}>
                 {type.label}
@@ -229,8 +229,8 @@ export function BacklogPage({ onBack }: BacklogPageProps) {
       ) : filteredTasks.length === 0 ? (
         <div className="text-center py-12 text-muted-foreground">
           {search || projectFilter !== 'all' || typeFilter !== 'all'
-            ? 'No tasks match your filters'
-            : 'No tasks in backlog'}
+            ? 'Нет задач match your filters'
+            : 'Нет задач in backlog'}
         </div>
       ) : (
         <div className="space-y-3">
@@ -367,7 +367,7 @@ function BacklogTaskCard({
             <div className="mt-4 pt-4 border-t space-y-3">
               {task.description && (
                 <div>
-                  <h4 className="text-sm font-medium mb-1">Description</h4>
+                  <h4 className="text-sm font-medium mb-1">Описание</h4>
                   <p className="text-sm text-muted-foreground whitespace-pre-wrap">
                     {task.description}
                   </p>

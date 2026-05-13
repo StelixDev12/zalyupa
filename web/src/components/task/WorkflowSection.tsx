@@ -161,7 +161,7 @@ export function WorkflowSection({ task, open, onOpenChange }: WorkflowSectionPro
 
             {/* Available Workflows */}
             <div className="space-y-3">
-              <h3 className="text-sm font-medium">Available Workflows</h3>
+              <h3 className="text-sm font-medium">Available Процессы</h3>
               {workflows.length === 0 ? (
                 <p className="text-sm text-muted-foreground text-center py-6">
                   No workflows available

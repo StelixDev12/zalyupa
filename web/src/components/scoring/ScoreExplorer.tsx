@@ -109,7 +109,7 @@ export function ScoreExplorer({ profiles }: ScoreExplorerProps) {
           onValueChange={(value) => setAgent(value === 'all' ? '' : value)}
         >
           <SelectTrigger>
-            <SelectValue placeholder="Filter by agent" />
+            <SelectValue placeholder="Фильтр по агенту" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All agents</SelectItem>

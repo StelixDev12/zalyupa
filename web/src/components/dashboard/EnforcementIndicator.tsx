@@ -21,7 +21,7 @@ export function EnforcementIndicator() {
       label: 'Closing Comments',
       active: enforcement.closingComments ?? false,
     },
-    { key: 'squadChat', label: 'Squad Chat', active: enforcement.squadChat ?? false },
+    { key: 'squadChat', label: 'Чат команды', active: enforcement.squadChat ?? false },
     { key: 'autoTelemetry', label: 'Auto Telemetry', active: enforcement.autoTelemetry ?? false },
     {
       key: 'autoTimeTracking',
@@ -30,7 +30,7 @@ export function EnforcementIndicator() {
     },
     {
       key: 'orchestratorDelegation',
-      label: 'Delegation',
+      label: 'Делегирование',
       active: enforcement.orchestratorDelegation ?? false,
     },
   ];
@@ -48,7 +48,7 @@ export function EnforcementIndicator() {
         ) : (
           <Shield className="h-4 w-4 text-amber-500" />
         )}
-        <span className="text-xs font-medium text-muted-foreground">Enforcement</span>
+        <span className="text-xs font-medium text-muted-foreground">Принуждение</span>
         <span
           className={cn(
             'text-xs font-semibold tabular-nums',

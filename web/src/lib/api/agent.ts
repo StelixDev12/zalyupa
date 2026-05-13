@@ -102,7 +102,7 @@ export const agentApi = {
   },
 };
 
-// ─── Agent Registry API ──────────────────────────────────────────
+// ─── Реестр агентов API ──────────────────────────────────────────
 
 export interface RegisteredAgent {
   id: string;
